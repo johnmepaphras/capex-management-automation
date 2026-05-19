@@ -9,9 +9,10 @@ import {
   TableRow,
 } from "@/components/ui/table";
 
-function Bar({ className }: { className?: string }) {
+function Bar({ className, style }: { className?: string; style?: React.CSSProperties }) {
   return (
     <div
+      style={style}
       className={cn(
         "relative overflow-hidden rounded bg-muted/70",
         "before:absolute before:inset-0 before:-translate-x-full before:animate-[shimmer_1.6s_ease-in-out_infinite]",
@@ -92,7 +93,7 @@ export function ChartSkeleton({ className }: { className?: string }) {
         </div>
         <div className="flex h-48 items-end gap-2">
           {[60, 80, 45, 95, 70, 55, 88, 40, 72, 65, 90, 50].map((h, i) => (
-            <Bar key={i} className="flex-1" style={{ height: `${h}%` } as React.CSSProperties} />
+            <Bar key={i} className="flex-1" style={{ height: `${h}%` }} />
           ))}
         </div>
       </CardContent>
