@@ -1,10 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { PageShell } from "@/components/shell/page-shell";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/my-requests")({
-  component: Page,
+  component: () => <Outlet />,
 });
-
-function Page() {
-  return <PageShell title="My Requests" description="Track CapEx requests you have submitted across all workflow stages." />;
-}

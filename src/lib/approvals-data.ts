@@ -1,4 +1,5 @@
 export type SubmissionStatus =
+  | "Draft"
   | "Pending"
   | "Approved"
   | "Rejected"

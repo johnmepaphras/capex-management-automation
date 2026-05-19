@@ -18,7 +18,9 @@ import { Route as AuthenticatedMyRequestsRouteImport } from './routes/_authentic
 import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
 import { Route as AuthenticatedApprovalsRouteImport } from './routes/_authenticated/approvals'
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
+import { Route as AuthenticatedMyRequestsIndexRouteImport } from './routes/_authenticated/my-requests.index'
 import { Route as AuthenticatedApprovalsIndexRouteImport } from './routes/_authenticated/approvals.index'
+import { Route as AuthenticatedMyRequestsIdRouteImport } from './routes/_authenticated/my-requests.$id'
 import { Route as AuthenticatedApprovalsIdRouteImport } from './routes/_authenticated/approvals.$id'
 
 const LoginRoute = LoginRouteImport.update({
@@ -65,11 +67,23 @@ const AuthenticatedAdminRoute = AuthenticatedAdminRouteImport.update({
   path: '/admin',
   getParentRoute: () => AuthenticatedRoute,
 } as any)
+const AuthenticatedMyRequestsIndexRoute =
+  AuthenticatedMyRequestsIndexRouteImport.update({
+    id: '/',
+    path: '/',
+    getParentRoute: () => AuthenticatedMyRequestsRoute,
+  } as any)
 const AuthenticatedApprovalsIndexRoute =
   AuthenticatedApprovalsIndexRouteImport.update({
     id: '/',
     path: '/',
     getParentRoute: () => AuthenticatedApprovalsRoute,
+  } as any)
+const AuthenticatedMyRequestsIdRoute =
+  AuthenticatedMyRequestsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedMyRequestsRoute,
   } as any)
 const AuthenticatedApprovalsIdRoute =
   AuthenticatedApprovalsIdRouteImport.update({
@@ -84,22 +98,25 @@ export interface FileRoutesByFullPath {
   '/admin': typeof AuthenticatedAdminRoute
   '/approvals': typeof AuthenticatedApprovalsRouteWithChildren
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/my-requests': typeof AuthenticatedMyRequestsRoute
+  '/my-requests': typeof AuthenticatedMyRequestsRouteWithChildren
   '/new-request': typeof AuthenticatedNewRequestRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
+  '/my-requests/$id': typeof AuthenticatedMyRequestsIdRoute
   '/approvals/': typeof AuthenticatedApprovalsIndexRoute
+  '/my-requests/': typeof AuthenticatedMyRequestsIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/login': typeof LoginRoute
   '/admin': typeof AuthenticatedAdminRoute
   '/dashboard': typeof AuthenticatedDashboardRoute
-  '/my-requests': typeof AuthenticatedMyRequestsRoute
   '/new-request': typeof AuthenticatedNewRequestRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
+  '/my-requests/$id': typeof AuthenticatedMyRequestsIdRoute
   '/approvals': typeof AuthenticatedApprovalsIndexRoute
+  '/my-requests': typeof AuthenticatedMyRequestsIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
@@ -109,11 +126,13 @@ export interface FileRoutesById {
   '/_authenticated/admin': typeof AuthenticatedAdminRoute
   '/_authenticated/approvals': typeof AuthenticatedApprovalsRouteWithChildren
   '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
-  '/_authenticated/my-requests': typeof AuthenticatedMyRequestsRoute
+  '/_authenticated/my-requests': typeof AuthenticatedMyRequestsRouteWithChildren
   '/_authenticated/new-request': typeof AuthenticatedNewRequestRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/approvals/$id': typeof AuthenticatedApprovalsIdRoute
+  '/_authenticated/my-requests/$id': typeof AuthenticatedMyRequestsIdRoute
   '/_authenticated/approvals/': typeof AuthenticatedApprovalsIndexRoute
+  '/_authenticated/my-requests/': typeof AuthenticatedMyRequestsIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
@@ -127,18 +146,21 @@ export interface FileRouteTypes {
     | '/new-request'
     | '/reports'
     | '/approvals/$id'
+    | '/my-requests/$id'
     | '/approvals/'
+    | '/my-requests/'
   fileRoutesByTo: FileRoutesByTo
   to:
     | '/'
     | '/login'
     | '/admin'
     | '/dashboard'
-    | '/my-requests'
     | '/new-request'
     | '/reports'
     | '/approvals/$id'
+    | '/my-requests/$id'
     | '/approvals'
+    | '/my-requests'
   id:
     | '__root__'
     | '/'
@@ -151,7 +173,9 @@ export interface FileRouteTypes {
     | '/_authenticated/new-request'
     | '/_authenticated/reports'
     | '/_authenticated/approvals/$id'
+    | '/_authenticated/my-requests/$id'
     | '/_authenticated/approvals/'
+    | '/_authenticated/my-requests/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
@@ -225,12 +249,26 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedAdminRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/my-requests/': {
+      id: '/_authenticated/my-requests/'
+      path: '/'
+      fullPath: '/my-requests/'
+      preLoaderRoute: typeof AuthenticatedMyRequestsIndexRouteImport
+      parentRoute: typeof AuthenticatedMyRequestsRoute
+    }
     '/_authenticated/approvals/': {
       id: '/_authenticated/approvals/'
       path: '/'
       fullPath: '/approvals/'
       preLoaderRoute: typeof AuthenticatedApprovalsIndexRouteImport
       parentRoute: typeof AuthenticatedApprovalsRoute
+    }
+    '/_authenticated/my-requests/$id': {
+      id: '/_authenticated/my-requests/$id'
+      path: '/$id'
+      fullPath: '/my-requests/$id'
+      preLoaderRoute: typeof AuthenticatedMyRequestsIdRouteImport
+      parentRoute: typeof AuthenticatedMyRequestsRoute
     }
     '/_authenticated/approvals/$id': {
       id: '/_authenticated/approvals/$id'
@@ -258,11 +296,27 @@ const AuthenticatedApprovalsRouteWithChildren =
     AuthenticatedApprovalsRouteChildren,
   )
 
+interface AuthenticatedMyRequestsRouteChildren {
+  AuthenticatedMyRequestsIdRoute: typeof AuthenticatedMyRequestsIdRoute
+  AuthenticatedMyRequestsIndexRoute: typeof AuthenticatedMyRequestsIndexRoute
+}
+
+const AuthenticatedMyRequestsRouteChildren: AuthenticatedMyRequestsRouteChildren =
+  {
+    AuthenticatedMyRequestsIdRoute: AuthenticatedMyRequestsIdRoute,
+    AuthenticatedMyRequestsIndexRoute: AuthenticatedMyRequestsIndexRoute,
+  }
+
+const AuthenticatedMyRequestsRouteWithChildren =
+  AuthenticatedMyRequestsRoute._addFileChildren(
+    AuthenticatedMyRequestsRouteChildren,
+  )
+
 interface AuthenticatedRouteChildren {
   AuthenticatedAdminRoute: typeof AuthenticatedAdminRoute
   AuthenticatedApprovalsRoute: typeof AuthenticatedApprovalsRouteWithChildren
   AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
-  AuthenticatedMyRequestsRoute: typeof AuthenticatedMyRequestsRoute
+  AuthenticatedMyRequestsRoute: typeof AuthenticatedMyRequestsRouteWithChildren
   AuthenticatedNewRequestRoute: typeof AuthenticatedNewRequestRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
 }
@@ -271,7 +325,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedAdminRoute: AuthenticatedAdminRoute,
   AuthenticatedApprovalsRoute: AuthenticatedApprovalsRouteWithChildren,
   AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
-  AuthenticatedMyRequestsRoute: AuthenticatedMyRequestsRoute,
+  AuthenticatedMyRequestsRoute: AuthenticatedMyRequestsRouteWithChildren,
   AuthenticatedNewRequestRoute: AuthenticatedNewRequestRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
 }
