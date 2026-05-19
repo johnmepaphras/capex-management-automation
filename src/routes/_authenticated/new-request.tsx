@@ -81,7 +81,7 @@ function NewRequestPage() {
   const [files, setFiles] = useState<AttachedFile[]>([]);
 
   const form = useForm<CapexFormValues>({
-    resolver: zodResolver(draftSchema as unknown as z.ZodType<CapexFormValues>),
+    resolver: zodResolver(draftSchema as any) as any,
     mode: "onChange",
     defaultValues: {
       projectName: "",
