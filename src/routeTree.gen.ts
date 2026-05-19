@@ -20,6 +20,7 @@ import { Route as AuthenticatedApprovalsRouteImport } from './routes/_authentica
 import { Route as AuthenticatedAdminRouteImport } from './routes/_authenticated/admin'
 import { Route as AuthenticatedMyRequestsIndexRouteImport } from './routes/_authenticated/my-requests.index'
 import { Route as AuthenticatedApprovalsIndexRouteImport } from './routes/_authenticated/approvals.index'
+import { Route as AuthenticatedMyRequestsIdRouteImport } from './routes/_authenticated/my-requests.$id'
 import { Route as AuthenticatedApprovalsIdRouteImport } from './routes/_authenticated/approvals.$id'
 
 const LoginRoute = LoginRouteImport.update({
@@ -78,6 +79,12 @@ const AuthenticatedApprovalsIndexRoute =
     path: '/',
     getParentRoute: () => AuthenticatedApprovalsRoute,
   } as any)
+const AuthenticatedMyRequestsIdRoute =
+  AuthenticatedMyRequestsIdRouteImport.update({
+    id: '/$id',
+    path: '/$id',
+    getParentRoute: () => AuthenticatedMyRequestsRoute,
+  } as any)
 const AuthenticatedApprovalsIdRoute =
   AuthenticatedApprovalsIdRouteImport.update({
     id: '/$id',
@@ -95,6 +102,7 @@ export interface FileRoutesByFullPath {
   '/new-request': typeof AuthenticatedNewRequestRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
+  '/my-requests/$id': typeof AuthenticatedMyRequestsIdRoute
   '/approvals/': typeof AuthenticatedApprovalsIndexRoute
   '/my-requests/': typeof AuthenticatedMyRequestsIndexRoute
 }
@@ -106,6 +114,7 @@ export interface FileRoutesByTo {
   '/new-request': typeof AuthenticatedNewRequestRoute
   '/reports': typeof AuthenticatedReportsRoute
   '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
+  '/my-requests/$id': typeof AuthenticatedMyRequestsIdRoute
   '/approvals': typeof AuthenticatedApprovalsIndexRoute
   '/my-requests': typeof AuthenticatedMyRequestsIndexRoute
 }
@@ -121,6 +130,7 @@ export interface FileRoutesById {
   '/_authenticated/new-request': typeof AuthenticatedNewRequestRoute
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/approvals/$id': typeof AuthenticatedApprovalsIdRoute
+  '/_authenticated/my-requests/$id': typeof AuthenticatedMyRequestsIdRoute
   '/_authenticated/approvals/': typeof AuthenticatedApprovalsIndexRoute
   '/_authenticated/my-requests/': typeof AuthenticatedMyRequestsIndexRoute
 }
@@ -136,6 +146,7 @@ export interface FileRouteTypes {
     | '/new-request'
     | '/reports'
     | '/approvals/$id'
+    | '/my-requests/$id'
     | '/approvals/'
     | '/my-requests/'
   fileRoutesByTo: FileRoutesByTo
@@ -147,6 +158,7 @@ export interface FileRouteTypes {
     | '/new-request'
     | '/reports'
     | '/approvals/$id'
+    | '/my-requests/$id'
     | '/approvals'
     | '/my-requests'
   id:
@@ -161,6 +173,7 @@ export interface FileRouteTypes {
     | '/_authenticated/new-request'
     | '/_authenticated/reports'
     | '/_authenticated/approvals/$id'
+    | '/_authenticated/my-requests/$id'
     | '/_authenticated/approvals/'
     | '/_authenticated/my-requests/'
   fileRoutesById: FileRoutesById
@@ -250,6 +263,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedApprovalsIndexRouteImport
       parentRoute: typeof AuthenticatedApprovalsRoute
     }
+    '/_authenticated/my-requests/$id': {
+      id: '/_authenticated/my-requests/$id'
+      path: '/$id'
+      fullPath: '/my-requests/$id'
+      preLoaderRoute: typeof AuthenticatedMyRequestsIdRouteImport
+      parentRoute: typeof AuthenticatedMyRequestsRoute
+    }
     '/_authenticated/approvals/$id': {
       id: '/_authenticated/approvals/$id'
       path: '/$id'
@@ -277,11 +297,13 @@ const AuthenticatedApprovalsRouteWithChildren =
   )
 
 interface AuthenticatedMyRequestsRouteChildren {
+  AuthenticatedMyRequestsIdRoute: typeof AuthenticatedMyRequestsIdRoute
   AuthenticatedMyRequestsIndexRoute: typeof AuthenticatedMyRequestsIndexRoute
 }
 
 const AuthenticatedMyRequestsRouteChildren: AuthenticatedMyRequestsRouteChildren =
   {
+    AuthenticatedMyRequestsIdRoute: AuthenticatedMyRequestsIdRoute,
     AuthenticatedMyRequestsIndexRoute: AuthenticatedMyRequestsIndexRoute,
   }
 
