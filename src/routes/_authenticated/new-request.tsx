@@ -13,10 +13,15 @@ import { Stepper } from "@/components/capex/stepper";
 import { Step1General } from "@/components/capex/step-1-general";
 import { Step2Justification } from "@/components/capex/step-2-justification";
 import { Step3Financials } from "@/components/capex/step-3-financials";
+import { Step4Risks } from "@/components/capex/step-4-risks";
+import { Step5Review } from "@/components/capex/step-5-review";
+import { FinancialSnapshot } from "@/components/capex/financial-snapshot";
 import {
   step1Schema,
   step2Schema,
   step3Schema,
+  step4Schema,
+  step5Schema,
   STEPS,
   type AttachedFile,
   type CapexFormValues,
@@ -45,6 +50,11 @@ const draftSchema = z.object({
   annualSavings: z.any().optional(),
   usefulLife: z.any().optional(),
   discountRate: z.any().optional(),
+  risks: z.any().optional(),
+  declaration: z.any().optional(),
+  roiOverride: z.any().optional(),
+  npvOverride: z.any().optional(),
+  paybackOverride: z.any().optional(),
 });
 
 const STEP_FIELDS: Record<number, (keyof CapexFormValues)[]> = {
@@ -66,12 +76,16 @@ const STEP_FIELDS: Record<number, (keyof CapexFormValues)[]> = {
     "usefulLife",
     "discountRate",
   ],
+  4: ["risks"] as any,
+  5: ["declaration"] as any,
 };
 
 const STEP_SCHEMAS: Record<number, z.ZodTypeAny> = {
   1: step1Schema,
   2: step2Schema,
   3: step3Schema,
+  4: step4Schema,
+  5: step5Schema,
 };
 
 function NewRequestPage() {
@@ -81,7 +95,7 @@ function NewRequestPage() {
   const [files, setFiles] = useState<AttachedFile[]>([]);
 
   const form = useForm<CapexFormValues>({
-    resolver: zodResolver(draftSchema as unknown as z.ZodType<CapexFormValues>),
+    resolver: zodResolver(draftSchema as any) as any,
     mode: "onChange",
     defaultValues: {
       projectName: "",
@@ -98,6 +112,10 @@ function NewRequestPage() {
       annualSavings: 0,
       usefulLife: undefined as unknown as number,
       discountRate: 10,
+      risks: [
+        { description: "", category: "Technical", severity: "Medium", mitigation: "" },
+      ],
+      declaration: false,
     },
   });
 
@@ -128,6 +146,18 @@ function NewRequestPage() {
     setCompleted((prev) => new Set(prev).add(step));
     setStep((s) => Math.min(STEPS.length, s + 1));
     window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+
+  const handleSubmit = async () => {
+    const ok = await validateStep(5);
+    if (!ok) {
+      toast.error("Please confirm the declaration before submitting.");
+      return;
+    }
+    toast.success("Request submitted for approval", {
+      description: "You can track its progress under My Requests.",
+    });
+    navigate({ to: "/my-requests" });
   };
 
   const handleBack = () => {
@@ -184,6 +214,13 @@ function NewRequestPage() {
             <Stepper current={step} completed={completed} onJump={handleJump} />
           </Card>
 
+          <div
+            className={
+              step >= 3
+                ? "grid grid-cols-1 gap-6 lg:grid-cols-[1fr,360px]"
+                : ""
+            }
+          >
           <Card className="p-5 sm:p-8">
             <div className="mb-6 flex items-end justify-between border-b pb-4">
               <div>
@@ -200,18 +237,8 @@ function NewRequestPage() {
             {step === 1 && <Step1General />}
             {step === 2 && <Step2Justification />}
             {step === 3 && <Step3Financials files={files} setFiles={setFiles} />}
-            {step > 3 && (
-              <div className="grid place-items-center rounded-lg border border-dashed bg-muted/30 px-6 py-16 text-center">
-                <div className="max-w-md space-y-2">
-                  <p className="text-sm font-medium text-foreground">
-                    Step {step}: {currentLabel}
-                  </p>
-                  <p className="text-xs text-muted-foreground">
-                    This step is coming next — Steps 1-3 are now active.
-                  </p>
-                </div>
-              </div>
-            )}
+            {step === 4 && <Step4Risks />}
+            {step === 5 && <Step5Review files={files} onJump={handleJump} />}
 
             <Separator className="my-6" />
 
@@ -236,18 +263,30 @@ function NewRequestPage() {
                 >
                   <Save className="h-3.5 w-3.5" /> Save as Draft
                 </Button>
-                <Button
-                  type="button"
-                  onClick={handleNext}
-                  disabled={step === STEPS.length}
-                  className="gap-1.5 bg-primary hover:bg-primary/90"
-                >
-                  {step === STEPS.length - 1 ? "Review" : "Next"}
-                  <ArrowRight className="h-4 w-4" />
-                </Button>
+                {step < STEPS.length ? (
+                  <Button
+                    type="button"
+                    onClick={handleNext}
+                    className="gap-1.5 bg-primary hover:bg-primary/90"
+                  >
+                    {step === STEPS.length - 1 ? "Review" : "Next"}
+                    <ArrowRight className="h-4 w-4" />
+                  </Button>
+                ) : (
+                  <Button
+                    type="button"
+                    onClick={handleSubmit}
+                    className="gap-1.5 bg-accent text-accent-foreground hover:bg-accent/90"
+                  >
+                    Submit for Approval
+                  </Button>
+                )}
               </div>
             </div>
           </Card>
+
+          {step >= 3 && <FinancialSnapshot />}
+          </div>
         </form>
       </FormProvider>
     </PageShell>

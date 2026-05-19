@@ -39,6 +39,17 @@ export const LINE_CATEGORIES = [
   "Other",
 ] as const;
 
+export const RISK_CATEGORIES = [
+  "Technical",
+  "Operational",
+  "Financial",
+  "Regulatory",
+  "Safety",
+] as const;
+
+export const RISK_SEVERITIES = ["High", "Medium", "Low"] as const;
+export type RiskSeverity = (typeof RISK_SEVERITIES)[number];
+
 const today = () => {
   const d = new Date();
   d.setHours(0, 0, 0, 0);
@@ -125,7 +136,31 @@ export const step3Schema = z
   );
 
 export const capexFormSchema = step1Schema.and(step2Schema).and(step3Schema);
-export type CapexFormValues = z.infer<typeof capexFormSchema>;
+
+export const riskSchema = z.object({
+  description: z.string().trim().min(3, "Describe the risk").max(200),
+  category: z.enum(RISK_CATEGORIES, { errorMap: () => ({ message: "Select" }) }),
+  severity: z.enum(RISK_SEVERITIES, { errorMap: () => ({ message: "Select" }) }),
+  mitigation: z.string().trim().min(3, "Add a mitigation plan").max(300),
+});
+
+export const step4Schema = z.object({
+  risks: z.array(riskSchema).min(1, "Add at least one risk"),
+});
+
+export const step5Schema = z.object({
+  declaration: z.literal(true, {
+    errorMap: () => ({ message: "You must confirm the declaration to submit" }),
+  }),
+});
+
+export type CapexFormValues = z.infer<typeof capexFormSchema> & {
+  risks: z.infer<typeof riskSchema>[];
+  declaration?: boolean;
+  roiOverride?: number;
+  npvOverride?: number;
+  paybackOverride?: number;
+};
 
 export type AttachedFile = { id: string; name: string; size: number; type: string };
 
@@ -136,6 +171,40 @@ export const STEPS = [
   { id: 4, label: "Risk Assessment" },
   { id: 5, label: "Review & Submit" },
 ] as const;
+
+export interface ApprovalRoute {
+  tiers: string[];
+  tierLabel: string;
+}
+
+/** Determine approver route based on requested amount. */
+export function approvalRouteFor(amount: number): ApprovalRoute {
+  if (!amount || amount <= 0) {
+    return { tiers: ["Reviewer"], tierLabel: "Pending amount" };
+  }
+  if (amount < 50_00_000) {
+    return {
+      tiers: ["Reviewer", "Department Head"],
+      tierLabel: "Tier 1 (< ₹50 L)",
+    };
+  }
+  if (amount < 2_00_00_000) {
+    return {
+      tiers: ["Reviewer", "Department Head", "CFO"],
+      tierLabel: "Tier 2 (₹50 L – ₹2 Cr)",
+    };
+  }
+  if (amount < 10_00_00_000) {
+    return {
+      tiers: ["Reviewer", "Department Head", "CFO", "MD"],
+      tierLabel: "Tier 3 (₹2 Cr – ₹10 Cr)",
+    };
+  }
+  return {
+    tiers: ["Reviewer", "Department Head", "CFO", "MD", "Board"],
+    tierLabel: "Tier 4 (> ₹10 Cr)",
+  };
+}
 
 /** Indian-format currency formatter (no decimals). */
 export function formatINRInput(n: number | undefined | null) {
