@@ -1,6 +1,4 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { z } from "zod";
-import { zodValidator, fallback } from "@tanstack/zod-adapter";
 import {
   ArrowLeft,
   FileText,
@@ -28,17 +26,10 @@ import { getSubmission } from "@/lib/approvals-data";
 import { formatINR } from "@/lib/mock-data";
 import { cn } from "@/lib/utils";
 
-const search = z.object({
-  mode: fallback(z.enum(["review", "view"]), "review").default("review"),
-});
-
 export const Route = createFileRoute("/_authenticated/approvals/$id")({
-  validateSearch: zodValidator(search),
-  loader: ({ params }) => {
-    const s = getSubmission(params.id);
-    if (!s) throw notFound();
-    return s;
-  },
+  validateSearch: (s: Record<string, unknown>) => ({
+    mode: (s.mode === "view" ? "view" : "review") as "review" | "view",
+  }),
   component: SubmissionDetail,
   notFoundComponent: () => (
     <div className="p-10 text-center">
@@ -69,8 +60,10 @@ function Field({ label, value }: { label: string; value: React.ReactNode }) {
 }
 
 function SubmissionDetail() {
-  const s = Route.useLoaderData();
+  const { id } = Route.useParams();
   const { mode } = Route.useSearch();
+  const s = getSubmission(id);
+  if (!s) throw notFound();
   const readOnly = mode === "view";
 
   return (
