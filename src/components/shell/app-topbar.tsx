@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Bell, Moon, Search, Sun, LogOut } from "lucide-react";
 import { useNavigate } from "@tanstack/react-router";
 import { SidebarTrigger } from "@/components/ui/sidebar";
@@ -16,11 +17,15 @@ import {
 import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { useTheme } from "@/lib/theme";
 import { useAuth } from "@/lib/auth";
+import { NotificationCenter } from "./notification-center";
+import { MOCK_NOTIFICATIONS } from "@/lib/notifications-data";
 
 export function AppTopbar() {
   const { theme, toggle } = useTheme();
   const { user, logout } = useAuth();
   const navigate = useNavigate();
+  const [notifOpen, setNotifOpen] = useState(false);
+  const unread = MOCK_NOTIFICATIONS.filter((n) => n.unread).length;
 
   const handleLogout = () => {
     logout();
@@ -55,12 +60,17 @@ export function AppTopbar() {
         size="icon"
         className="relative"
         aria-label="Notifications"
+        onClick={() => setNotifOpen(true)}
       >
         <Bell className="h-4 w-4" />
-        <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] font-semibold text-accent-foreground">
-          3
-        </span>
+        {unread > 0 && (
+          <span className="absolute right-1.5 top-1.5 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] font-semibold text-accent-foreground">
+            {unread}
+          </span>
+        )}
       </Button>
+
+      <NotificationCenter open={notifOpen} onOpenChange={setNotifOpen} />
 
       <Button variant="ghost" size="icon" onClick={toggle} aria-label="Toggle theme">
         {theme === "dark" ? <Sun className="h-4 w-4" /> : <Moon className="h-4 w-4" />}
