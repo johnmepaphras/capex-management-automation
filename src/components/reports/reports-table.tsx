@@ -1,7 +1,6 @@
 import { useMemo, useState } from "react";
 import { ArrowDown, ArrowUp, ArrowUpDown, ChevronLeft, ChevronRight, Columns3 } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Checkbox } from "@/components/ui/checkbox";
 import {
   DropdownMenu,
   DropdownMenuCheckboxItem,
@@ -181,4 +180,3 @@ export function ReportsTable({ rows }: Props) {
 }
 
 // keep import to avoid unused warning under strict TS — used implicitly elsewhere
-export { Checkbox as _Checkbox };
