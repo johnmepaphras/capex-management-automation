@@ -1,10 +1,5 @@
-import { createFileRoute } from "@tanstack/react-router";
-import { PageShell } from "@/components/shell/page-shell";
+import { createFileRoute, Outlet } from "@tanstack/react-router";
 
 export const Route = createFileRoute("/_authenticated/approvals")({
-  component: Page,
+  component: () => <Outlet />,
 });
-
-function Page() {
-  return <PageShell title="Approvals" description="Items awaiting your review, decision or financial sign-off." />;
-}
