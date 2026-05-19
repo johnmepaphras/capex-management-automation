@@ -1,4 +1,4 @@
-import { useFormContext } from "react-hook-form";
+import { Controller, useFormContext } from "react-hook-form";
 import { Pencil } from "lucide-react";
 import {
   Accordion,
@@ -71,7 +71,7 @@ function fmtDate(d?: Date) {
 export function Step5Review({ files, onJump }: Props) {
   const {
     watch,
-    register,
+    control,
     formState: { errors },
   } = useFormContext<CapexFormValues>();
 
@@ -191,7 +191,17 @@ export function Step5Review({ files, onJump }: Props) {
 
       <div className="space-y-2">
         <div className="flex items-start gap-3 rounded-md border bg-background p-3">
-          <Checkbox id="declaration" {...(register("declaration" as any) as any)} />
+          <Controller
+            control={control}
+            name={"declaration" as any}
+            render={({ field }) => (
+              <Checkbox
+                id="declaration"
+                checked={!!field.value}
+                onCheckedChange={(c) => field.onChange(c === true)}
+              />
+            )}
+          />
           <Label htmlFor="declaration" className="text-sm font-normal leading-relaxed text-foreground">
             I confirm that the information provided is accurate and complete to the best of my knowledge.
           </Label>
