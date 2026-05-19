@@ -7,6 +7,7 @@ import type { Submission } from "@/lib/approvals-data";
 import { cn } from "@/lib/utils";
 
 const STATUS_BAR: Record<Submission["status"], string> = {
+  Draft: "bg-muted-foreground",
   Pending: "bg-amber-500",
   Approved: "bg-emerald-500",
   Rejected: "bg-rose-500",
