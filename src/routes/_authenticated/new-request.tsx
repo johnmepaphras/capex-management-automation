@@ -138,11 +138,7 @@ function NewRequestPage() {
   };
 
   const handleNext = async () => {
-    const ok = await validateStep(step);
-    if (!ok) {
-      toast.error("Please fix the highlighted fields before continuing.");
-      return;
-    }
+    // Allow free navigation between steps; validation runs on submit.
     setCompleted((prev) => new Set(prev).add(step));
     setStep((s) => Math.min(STEPS.length, s + 1));
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -172,7 +168,7 @@ function NewRequestPage() {
   };
 
   const handleJump = (n: number) => {
-    if (n < step || completed.has(n)) setStep(n);
+    setStep(n);
   };
 
   const currentLabel = useMemo(
