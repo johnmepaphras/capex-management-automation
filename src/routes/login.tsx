@@ -4,7 +4,6 @@ import { toast } from "sonner";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Card, CardContent } from "@/components/ui/card";
 import { Eye, EyeOff } from "lucide-react";
 import { PolycabLogo } from "@/components/shell/polycab-logo";
 import { useAuth } from "@/lib/auth";
@@ -144,17 +143,6 @@ function LoginPage() {
               {loading ? "Signing in…" : "Sign in"}
             </Button>
           </form>
-
-          <Card className="border-dashed bg-muted/30 shadow-none">
-            <CardContent className="space-y-1 px-4 py-3 text-xs">
-              <div className="font-medium text-foreground">Demo credentials</div>
-              <div className="text-muted-foreground">
-                <span className="font-mono">admin@polycab.com</span>
-                <span className="mx-1.5 opacity-50">·</span>
-                <span className="font-mono">Client123!</span>
-              </div>
-            </CardContent>
-          </Card>
 
           <p className="text-center text-[11px] uppercase tracking-wider text-muted-foreground">
             Polycab India — Internal Use Only · Confidential
