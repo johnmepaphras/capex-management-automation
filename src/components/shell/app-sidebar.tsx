@@ -9,7 +9,6 @@ import {
   Truck,
   HardHat,
   PackageCheck,
-  Lock,
 } from "lucide-react";
 import {
   Sidebar,
@@ -28,6 +27,7 @@ import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/lib/auth";
 import { PolycabLogo } from "./polycab-logo";
 import { cn } from "@/lib/utils";
+import { toast } from "sonner";
 
 interface NavItem {
   title: string;
@@ -48,14 +48,13 @@ const NAV: NavItem[] = [
 
 interface UpcomingItem {
   title: string;
-  subtitle: string;
   icon: React.ComponentType<{ className?: string }>;
 }
 
 const UPCOMING: UpcomingItem[] = [
-  { title: "Sourcing & Vendors", subtitle: "Stage 4", icon: Truck },
-  { title: "Project Execution", subtitle: "Stage 5", icon: HardHat },
-  { title: "Closure & Handover", subtitle: "Stage 6", icon: PackageCheck },
+  { title: "Sourcing & Vendors", icon: Truck },
+  { title: "Project Execution", icon: HardHat },
+  { title: "Closure & Handover", icon: PackageCheck },
 ];
 
 export function AppSidebar() {
@@ -140,20 +139,16 @@ export function AppSidebar() {
                 <SidebarMenuItem key={item.title}>
                   <SidebarMenuButton
                     tooltip={`${item.title} · Coming soon`}
-                    disabled
-                    className="h-10 cursor-not-allowed rounded-md opacity-60"
+                    onClick={() =>
+                      toast(`${item.title} — coming soon`, {
+                        description: "This module is part of the upcoming CapEx Value Chain release.",
+                      })
+                    }
+                    className="h-10 rounded-md opacity-70 hover:opacity-100"
                   >
                     <item.icon className="h-4 w-4 shrink-0" />
                     {!collapsed && (
-                      <>
-                        <div className="flex min-w-0 flex-1 flex-col leading-tight">
-                          <span className="truncate text-sm">{item.title}</span>
-                          <span className="truncate text-[10px] uppercase tracking-wider text-muted-foreground">
-                            {item.subtitle}
-                          </span>
-                        </div>
-                        <Lock className="h-3 w-3 text-muted-foreground" />
-                      </>
+                      <span className="flex-1 truncate text-sm">{item.title}</span>
                     )}
                   </SidebarMenuButton>
                 </SidebarMenuItem>
