@@ -6,6 +6,10 @@ import {
   CheckSquare,
   BarChart3,
   Settings,
+  Truck,
+  HardHat,
+  PackageCheck,
+  Lock,
 } from "lucide-react";
 import {
   Sidebar,
@@ -40,6 +44,18 @@ const NAV: NavItem[] = [
   { title: "Approvals", url: "/approvals", icon: CheckSquare, badge: 7 },
   { title: "Reports", url: "/reports", icon: BarChart3 },
   { title: "Admin", url: "/admin", icon: Settings, adminOnly: true },
+];
+
+interface UpcomingItem {
+  title: string;
+  subtitle: string;
+  icon: React.ComponentType<{ className?: string }>;
+}
+
+const UPCOMING: UpcomingItem[] = [
+  { title: "Sourcing & Vendors", subtitle: "Stage 4", icon: Truck },
+  { title: "Project Execution", subtitle: "Stage 5", icon: HardHat },
+  { title: "Closure & Handover", subtitle: "Stage 6", icon: PackageCheck },
 ];
 
 export function AppSidebar() {
@@ -105,6 +121,43 @@ export function AppSidebar() {
                   </SidebarMenuItem>
                 );
               })}
+            </SidebarMenu>
+          </SidebarGroupContent>
+        </SidebarGroup>
+
+        <SidebarGroup>
+          {!collapsed && (
+            <SidebarGroupLabel className="flex items-center justify-between">
+              <span>CapEx Value Chain</span>
+              <span className="rounded-sm bg-accent/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-accent">
+                Soon
+              </span>
+            </SidebarGroupLabel>
+          )}
+          <SidebarGroupContent>
+            <SidebarMenu>
+              {UPCOMING.map((item) => (
+                <SidebarMenuItem key={item.title}>
+                  <SidebarMenuButton
+                    tooltip={`${item.title} · Coming soon`}
+                    disabled
+                    className="h-10 cursor-not-allowed rounded-md opacity-60"
+                  >
+                    <item.icon className="h-4 w-4 shrink-0" />
+                    {!collapsed && (
+                      <>
+                        <div className="flex min-w-0 flex-1 flex-col leading-tight">
+                          <span className="truncate text-sm">{item.title}</span>
+                          <span className="truncate text-[10px] uppercase tracking-wider text-muted-foreground">
+                            {item.subtitle}
+                          </span>
+                        </div>
+                        <Lock className="h-3 w-3 text-muted-foreground" />
+                      </>
+                    )}
+                  </SidebarMenuButton>
+                </SidebarMenuItem>
+              ))}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
