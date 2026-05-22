@@ -53,7 +53,7 @@ function DashboardPage() {
         <KpiCard
           icon={Banknote}
           label="CapEx Approved YTD"
-          value="₹272.40 Cr"
+          value="₹5,940 Cr"
           sub="across 184 approved requests"
           trend={{ dir: "up", pct: "12.4%" }}
         />
@@ -90,7 +90,7 @@ function DashboardPage() {
               <CardTitle className="text-base font-semibold">
                 CapEx Approved by Department
               </CardTitle>
-              <p className="text-xs text-muted-foreground">Last 6 months · ₹ in Lakhs</p>
+              <p className="text-xs text-muted-foreground">Last 6 months · ₹ in Crores</p>
             </div>
           </CardHeader>
           <CardContent className="pt-2">

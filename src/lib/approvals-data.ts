@@ -85,9 +85,9 @@ function mkChain(amount: number, currentStep: number): { chain: ApprovalStep[]; 
     { role: "Reviewer", name: "Neha Krishnan" },
     { role: "Department Head", name: "Arjun Malhotra" },
   ];
-  if (amount >= 50_00_000) tiers.push({ role: "CFO", name: "Gaurav Sethi" });
-  if (amount >= 2_00_00_000) tiers.push({ role: "MD", name: "Inder Jaisinghani" });
-  if (amount >= 10_00_00_000) tiers.push({ role: "Board", name: "Polycab Board" });
+  if (amount >= 25_00_00_000) tiers.push({ role: "CFO", name: "Gaurav Sethi" });
+  if (amount >= 75_00_00_000) tiers.push({ role: "MD", name: "Inder Jaisinghani" });
+  if (amount >= 150_00_00_000) tiers.push({ role: "Board", name: "Polycab Board" });
 
   const chain: ApprovalStep[] = tiers.map((t, i) => {
     const idx = i + 1;
@@ -186,7 +186,7 @@ export const submissions: Submission[] = [
     requestor: "Rohan Kulkarni",
     department: "Manufacturing",
     category: "Plant & Equipment",
-    amount: 3_85_00_000,
+    amount: 85_00_00_000,
     submittedOn: "16 May 2026",
     daysWaiting: 2,
     currentStep: 2,
@@ -197,7 +197,7 @@ export const submissions: Submission[] = [
     requestor: "Vikram Shah",
     department: "Manufacturing",
     category: "Plant & Equipment",
-    amount: 18_42_00_000,
+    amount: 184_20_00_000,
     submittedOn: "11 May 2026",
     daysWaiting: 6,
     currentStep: 4,
@@ -208,7 +208,7 @@ export const submissions: Submission[] = [
     requestor: "Meera Nair",
     department: "Facilities",
     category: "Facilities",
-    amount: 2_87_00_000,
+    amount: 64_00_00_000,
     submittedOn: "13 May 2026",
     daysWaiting: 4,
     currentStep: 3,
@@ -219,7 +219,7 @@ export const submissions: Submission[] = [
     requestor: "Aditya Sengupta",
     department: "Supply Chain",
     category: "Plant & Equipment",
-    amount: 5_63_00_000,
+    amount: 112_50_00_000,
     submittedOn: "08 May 2026",
     daysWaiting: 9,
     currentStep: 3,
@@ -230,7 +230,7 @@ export const submissions: Submission[] = [
     requestor: "Priya Iyer",
     department: "IT",
     category: "IT Infrastructure",
-    amount: 2_47_50_000,
+    amount: 47_50_00_000,
     submittedOn: "10 May 2026",
     daysWaiting: 1,
     currentStep: 2,
@@ -241,7 +241,7 @@ export const submissions: Submission[] = [
     requestor: "Anjali Deshmukh",
     department: "Facilities",
     category: "Facilities",
-    amount: 96_50_000,
+    amount: 96_50_00_000,
     submittedOn: "07 May 2026",
     daysWaiting: 11,
     currentStep: 2,
@@ -253,7 +253,7 @@ export const submissions: Submission[] = [
     requestor: "Sameer Rao",
     department: "R&D",
     category: "R&D",
-    amount: 42_80_000,
+    amount: 42_80_00_000,
     submittedOn: "05 May 2026",
     daysWaiting: 13,
     currentStep: 2,
@@ -265,7 +265,7 @@ export const submissions: Submission[] = [
     requestor: "Karthik Menon",
     department: "Manufacturing",
     category: "Plant & Equipment",
-    amount: 1_18_00_000,
+    amount: 118_00_00_000,
     submittedOn: "02 May 2026",
     daysWaiting: 16,
     currentStep: 3,
@@ -277,7 +277,7 @@ export const submissions: Submission[] = [
     requestor: "Sanjay Pillai",
     department: "Supply Chain",
     category: "Vehicles",
-    amount: 78_60_000,
+    amount: 78_60_00_000,
     submittedOn: "01 May 2026",
     daysWaiting: 17,
     currentStep: 2,
@@ -289,7 +289,7 @@ export const submissions: Submission[] = [
     requestor: "Tanvi Kapoor",
     department: "Facilities",
     category: "Facilities",
-    amount: 1_85_00_000,
+    amount: 185_00_00_000,
     submittedOn: "27 Apr 2026",
     daysWaiting: 21,
     currentStep: 3,
@@ -301,7 +301,7 @@ export const submissions: Submission[] = [
     requestor: "Ramesh Patel",
     department: "Manufacturing",
     category: "Facilities",
-    amount: 1_42_00_000,
+    amount: 142_00_00_000,
     submittedOn: "17 May 2026",
     daysWaiting: 1,
     currentStep: 2,
@@ -312,7 +312,7 @@ export const submissions: Submission[] = [
     requestor: "Nikhil Joshi",
     department: "IT",
     category: "IT Infrastructure",
-    amount: 64_20_000,
+    amount: 64_20_00_000,
     submittedOn: "18 May 2026",
     daysWaiting: 1,
     currentStep: 2,
@@ -336,10 +336,10 @@ export const DEPARTMENT_OPTIONS = [
 
 export const AMOUNT_RANGES = [
   { label: "Any amount", min: 0, max: Infinity },
-  { label: "< ₹50 L", min: 0, max: 50_00_000 },
-  { label: "₹50 L – ₹2 Cr", min: 50_00_000, max: 2_00_00_000 },
-  { label: "₹2 Cr – ₹10 Cr", min: 2_00_00_000, max: 10_00_00_000 },
-  { label: "> ₹10 Cr", min: 10_00_00_000, max: Infinity },
+  { label: "< ₹50 Cr", min: 0, max: 50_00_00_000 },
+  { label: "₹50 Cr – ₹100 Cr", min: 50_00_00_000, max: 100_00_00_000 },
+  { label: "₹100 Cr – ₹150 Cr", min: 100_00_00_000, max: 150_00_00_000 },
+  { label: "> ₹150 Cr", min: 150_00_00_000, max: Infinity },
 ] as const;
 
 export const DATE_RANGES = [

@@ -41,7 +41,7 @@ export const myRequests: MyRequest[] = [
     submittedOn: "—",
     daysWaiting: 0,
     currentStep: 1,
-    amount: 32_50_000,
+    amount: 48_00_00_000,
     currentStageLabel: "Draft — not submitted",
   } as MyRequest,
 
