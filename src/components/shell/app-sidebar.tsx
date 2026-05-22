@@ -9,6 +9,12 @@ import {
   Truck,
   HardHat,
   PackageCheck,
+  Users,
+  ClipboardList,
+  GanttChart,
+  BadgeCheck,
+  Power,
+  Wrench,
 } from "lucide-react";
 import {
   Sidebar,
@@ -49,12 +55,34 @@ const NAV: NavItem[] = [
 interface UpcomingItem {
   title: string;
   icon: React.ComponentType<{ className?: string }>;
+  children: { title: string; icon: React.ComponentType<{ className?: string }> }[];
 }
 
 const UPCOMING: UpcomingItem[] = [
-  { title: "Sourcing & Vendors", icon: Truck },
-  { title: "Project Execution", icon: HardHat },
-  { title: "Closure & Handover", icon: PackageCheck },
+  {
+    title: "Sourcing & Vendors",
+    icon: Truck,
+    children: [
+      { title: "Vendor Selection", icon: Users },
+      { title: "Procurement Planning", icon: ClipboardList },
+    ],
+  },
+  {
+    title: "Project Execution",
+    icon: HardHat,
+    children: [
+      { title: "Project Planning & Control", icon: GanttChart },
+      { title: "Quality Management", icon: BadgeCheck },
+    ],
+  },
+  {
+    title: "Closure & Handover",
+    icon: PackageCheck,
+    children: [
+      { title: "Commissioning of Machinery", icon: Power },
+      { title: "Snagging & Remediation", icon: Wrench },
+    ],
+  },
 ];
 
 export function AppSidebar() {
@@ -126,31 +154,45 @@ export function AppSidebar() {
 
         <SidebarGroup>
           {!collapsed && (
-            <SidebarGroupLabel className="flex items-center justify-between">
-              <span>CapEx Value Chain</span>
-              <span className="rounded-sm bg-accent/15 px-1.5 py-0.5 text-[9px] font-semibold uppercase tracking-wider text-accent">
-                Soon
-              </span>
-            </SidebarGroupLabel>
+            <SidebarGroupLabel>CapEx Value Chain</SidebarGroupLabel>
           )}
           <SidebarGroupContent>
             <SidebarMenu>
               {UPCOMING.map((item) => (
-                <SidebarMenuItem key={item.title}>
+                <SidebarMenuItem key={item.title} className="flex-col items-stretch">
                   <SidebarMenuButton
-                    tooltip={`${item.title} · Coming soon`}
+                    tooltip={item.title}
                     onClick={() =>
-                      toast(`${item.title} — coming soon`, {
-                        description: "This module is part of the upcoming CapEx Value Chain release.",
+                      toast(`${item.title}`, {
+                        description: "Module preview — full functionality rolling out soon.",
                       })
                     }
-                    className="h-10 rounded-md opacity-70 hover:opacity-100"
+                    className="h-10 rounded-md"
                   >
-                    <item.icon className="h-4 w-4 shrink-0" />
+                    <item.icon className="h-4 w-4 shrink-0 text-accent" />
                     {!collapsed && (
-                      <span className="flex-1 truncate text-sm">{item.title}</span>
+                      <span className="flex-1 truncate text-sm font-medium">{item.title}</span>
                     )}
                   </SidebarMenuButton>
+                  {!collapsed && (
+                    <div className="ml-5 mt-0.5 flex flex-col gap-0.5 border-l border-sidebar-border/60 pl-2">
+                      {item.children.map((child) => (
+                        <button
+                          key={child.title}
+                          type="button"
+                          onClick={() =>
+                            toast(`${child.title}`, {
+                              description: `Part of ${item.title} — coming soon.`,
+                            })
+                          }
+                          className="flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                        >
+                          <child.icon className="h-3.5 w-3.5 shrink-0" />
+                          <span className="truncate">{child.title}</span>
+                        </button>
+                      ))}
+                    </div>
+                  )}
                 </SidebarMenuItem>
               ))}
             </SidebarMenu>
