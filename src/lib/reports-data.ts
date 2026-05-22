@@ -162,20 +162,20 @@ function rowFromSubmission(s: Submission, i: number): ReportRow {
 }
 
 const EXTRA_PROJECTS: Array<Pick<ReportRow, "id" | "project" | "department" | "category" | "amount"> & { roi: number; payback: number; status: Submission["status"] }> = [
-  { id: "CPX-2026-0378", project: "Halol Plant — Robotic Coiling Line", department: "Manufacturing", category: "Plant & Equipment", amount: 7_20_00_000, roi: 168, payback: 3.1, status: "Approved" },
-  { id: "CPX-2026-0372", project: "Daman — Compounding Line Capacity Expansion", department: "Manufacturing", category: "Plant & Equipment", amount: 12_40_00_000, roi: 154, payback: 3.6, status: "Approved" },
-  { id: "CPX-2026-0368", project: "Pan-India SD-WAN Refresh", department: "IT", category: "IT Infrastructure", amount: 3_85_00_000, roi: 122, payback: 3.8, status: "Approved" },
-  { id: "CPX-2026-0362", project: "Roorkee — Switchgear Test Bay", department: "R&D", category: "R&D", amount: 1_92_00_000, roi: 96, payback: 4.4, status: "Approved" },
-  { id: "CPX-2026-0359", project: "Bhiwandi — WMS Phase II", department: "Supply Chain", category: "IT Infrastructure", amount: 2_64_00_000, roi: 138, payback: 3.3, status: "Approved" },
-  { id: "CPX-2026-0354", project: "Goa — Captive Solar 2.4 MW", department: "Facilities", category: "Facilities", amount: 6_15_00_000, roi: 178, payback: 3.0, status: "Approved" },
-  { id: "CPX-2026-0348", project: "FY27 Cable Drum Forging Press", department: "Manufacturing", category: "Plant & Equipment", amount: 9_30_00_000, roi: 161, payback: 3.4, status: "Approved" },
-  { id: "CPX-2026-0341", project: "HR Cloud Suite — Workday Migration", department: "HR", category: "IT Infrastructure", amount: 1_45_00_000, roi: 88, payback: 4.6, status: "Rejected" },
-  { id: "CPX-2026-0337", project: "Halol — Material Handling AGVs (8 units)", department: "Manufacturing", category: "Plant & Equipment", amount: 2_84_00_000, roi: 132, payback: 3.7, status: "Approved" },
-  { id: "CPX-2026-0331", project: "Roopa HQ — BMS & HVAC Retrofit", department: "Facilities", category: "Facilities", amount: 88_00_000, roi: 104, payback: 4.1, status: "Approved" },
-  { id: "CPX-2026-0326", project: "R&D — Polymer Extrusion Test Rig", department: "R&D", category: "R&D", amount: 1_24_00_000, roi: 92, payback: 4.5, status: "Approved" },
-  { id: "CPX-2026-0319", project: "Pan-India Endpoint Refresh (1,200 units)", department: "IT", category: "IT Infrastructure", amount: 1_56_00_000, roi: 76, payback: 5.1, status: "Approved" },
-  { id: "CPX-2026-0314", project: "Daman — Cable Sheathing Line Auto-Inspection", department: "Manufacturing", category: "Plant & Equipment", amount: 3_12_00_000, roi: 148, payback: 3.5, status: "Approved" },
-  { id: "CPX-2026-0307", project: "Mumbai HQ — Server Room UPS Upgrade", department: "IT", category: "IT Infrastructure", amount: 62_00_000, roi: 84, payback: 4.7, status: "Revision Requested" },
+  { id: "CPX-2026-0378", project: "Halol Plant — Robotic Coiling Line", department: "Manufacturing", category: "Plant & Equipment", amount: 162_00_00_000, roi: 168, payback: 3.1, status: "Approved" },
+  { id: "CPX-2026-0372", project: "Daman — Compounding Line Capacity Expansion", department: "Manufacturing", category: "Plant & Equipment", amount: 124_00_00_000, roi: 154, payback: 3.6, status: "Approved" },
+  { id: "CPX-2026-0368", project: "Pan-India SD-WAN Refresh", department: "IT", category: "IT Infrastructure", amount: 85_00_00_000, roi: 122, payback: 3.8, status: "Approved" },
+  { id: "CPX-2026-0362", project: "Roorkee — Switchgear Test Bay", department: "R&D", category: "R&D", amount: 92_00_00_000, roi: 96, payback: 4.4, status: "Approved" },
+  { id: "CPX-2026-0359", project: "Bhiwandi — WMS Phase II", department: "Supply Chain", category: "IT Infrastructure", amount: 64_00_00_000, roi: 138, payback: 3.3, status: "Approved" },
+  { id: "CPX-2026-0354", project: "Goa — Captive Solar 2.4 MW", department: "Facilities", category: "Facilities", amount: 115_00_00_000, roi: 178, payback: 3.0, status: "Approved" },
+  { id: "CPX-2026-0348", project: "FY27 Cable Drum Forging Press", department: "Manufacturing", category: "Plant & Equipment", amount: 230_00_00_000, roi: 161, payback: 3.4, status: "Approved" },
+  { id: "CPX-2026-0341", project: "HR Cloud Suite — Workday Migration", department: "HR", category: "IT Infrastructure", amount: 45_00_00_000, roi: 88, payback: 4.6, status: "Rejected" },
+  { id: "CPX-2026-0337", project: "Halol — Material Handling AGVs (8 units)", department: "Manufacturing", category: "Plant & Equipment", amount: 84_00_00_000, roi: 132, payback: 3.7, status: "Approved" },
+  { id: "CPX-2026-0331", project: "Roopa HQ — BMS & HVAC Retrofit", department: "Facilities", category: "Facilities", amount: 38_00_00_000, roi: 104, payback: 4.1, status: "Approved" },
+  { id: "CPX-2026-0326", project: "R&D — Polymer Extrusion Test Rig", department: "R&D", category: "R&D", amount: 54_00_00_000, roi: 92, payback: 4.5, status: "Approved" },
+  { id: "CPX-2026-0319", project: "Pan-India Endpoint Refresh (1,200 units)", department: "IT", category: "IT Infrastructure", amount: 56_00_00_000, roi: 76, payback: 5.1, status: "Approved" },
+  { id: "CPX-2026-0314", project: "Daman — Cable Sheathing Line Auto-Inspection", department: "Manufacturing", category: "Plant & Equipment", amount: 112_00_00_000, roi: 148, payback: 3.5, status: "Approved" },
+  { id: "CPX-2026-0307", project: "Mumbai HQ — Server Room UPS Upgrade", department: "IT", category: "IT Infrastructure", amount: 32_00_00_000, roi: 84, payback: 4.7, status: "Revision Requested" },
 ];
 
 export function buildReportRows(): ReportRow[] {
