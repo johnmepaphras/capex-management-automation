@@ -33,7 +33,6 @@ import { Badge } from "@/components/ui/badge";
 import { useAuth } from "@/lib/auth";
 import { PolycabLogo } from "./polycab-logo";
 import { cn } from "@/lib/utils";
-import { toast } from "sonner";
 
 interface NavItem {
   title: string;
@@ -55,7 +54,11 @@ const NAV: NavItem[] = [
 interface UpcomingItem {
   title: string;
   icon: React.ComponentType<{ className?: string }>;
-  children: { title: string; icon: React.ComponentType<{ className?: string }> }[];
+  children: {
+    title: string;
+    icon: React.ComponentType<{ className?: string }>;
+    url: string;
+  }[];
 }
 
 const UPCOMING: UpcomingItem[] = [
@@ -63,24 +66,24 @@ const UPCOMING: UpcomingItem[] = [
     title: "Sourcing & Vendors",
     icon: Truck,
     children: [
-      { title: "Vendor Selection", icon: Users },
-      { title: "Procurement Planning", icon: ClipboardList },
+      { title: "Vendor Selection", icon: Users, url: "/value-chain/vendor-selection" },
+      { title: "Procurement Planning", icon: ClipboardList, url: "/value-chain/procurement-planning" },
     ],
   },
   {
     title: "Project Execution",
     icon: HardHat,
     children: [
-      { title: "Project Planning & Control", icon: GanttChart },
-      { title: "Quality Management", icon: BadgeCheck },
+      { title: "Project Planning & Control", icon: GanttChart, url: "/value-chain/project-planning" },
+      { title: "Quality Management", icon: BadgeCheck, url: "/value-chain/quality-management" },
     ],
   },
   {
     title: "Closure & Handover",
     icon: PackageCheck,
     children: [
-      { title: "Commissioning of Machinery", icon: Power },
-      { title: "Snagging & Remediation", icon: Wrench },
+      { title: "Commissioning of Machinery", icon: Power, url: "/value-chain/commissioning" },
+      { title: "Snagging & Remediation", icon: Wrench, url: "/value-chain/snagging" },
     ],
   },
 ];
@@ -162,11 +165,6 @@ export function AppSidebar() {
                 <SidebarMenuItem key={item.title} className="flex-col items-stretch">
                   <SidebarMenuButton
                     tooltip={item.title}
-                    onClick={() =>
-                      toast(`${item.title}`, {
-                        description: "Module preview — full functionality rolling out soon.",
-                      })
-                    }
                     className="h-10 rounded-md"
                   >
                     <item.icon className="h-4 w-4 shrink-0 text-accent" />
@@ -177,19 +175,19 @@ export function AppSidebar() {
                   {!collapsed && (
                     <div className="ml-5 mt-0.5 flex flex-col gap-0.5 border-l border-sidebar-border/60 pl-2">
                       {item.children.map((child) => (
-                        <button
+                        <Link
                           key={child.title}
-                          type="button"
-                          onClick={() =>
-                            toast(`${child.title}`, {
-                              description: `Part of ${item.title} — coming soon.`,
-                            })
-                          }
-                          className="flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs text-muted-foreground transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground"
+                          to={child.url}
+                          className={cn(
+                            "flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                            pathname === child.url
+                              ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                              : "text-muted-foreground",
+                          )}
                         >
                           <child.icon className="h-3.5 w-3.5 shrink-0" />
                           <span className="truncate">{child.title}</span>
-                        </button>
+                        </Link>
                       ))}
                     </div>
                   )}
