@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { GanttChart, Users, AlertTriangle, TrendingUp } from "lucide-react";
+import { Users, AlertTriangle, TrendingUp } from "lucide-react";
 import { PageShell } from "@/components/shell/page-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -33,14 +33,9 @@ function Page() {
       title="Project Planning & Control"
       description="Schedule, scope, cost and risk control for in-flight CapEx projects — earned value, milestones and recovery actions."
       actions={
-        <>
-          <Button variant="outline" size="sm">
-            <Users className="mr-1.5 h-4 w-4" /> Project Team
-          </Button>
-          <Button size="sm">
-            <GanttChart className="mr-1.5 h-4 w-4" /> Open MS Project
-          </Button>
-        </>
+        <Button variant="outline" size="sm">
+          <Users className="mr-1.5 h-4 w-4" /> Project Team
+        </Button>
       }
     >
       <div className="grid gap-4 md:grid-cols-4">
