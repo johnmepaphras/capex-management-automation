@@ -198,7 +198,7 @@ function Page() {
     <PageShell
       title="Stage 5 — Project Execution"
       description={`${PROJECT.name}  ·  ${PROJECT.id}`}
-      headerExtra={
+      actions={
         <div className="flex flex-wrap items-center gap-2">
           <Badge className="border-indigo-300 bg-indigo-100 text-indigo-900 hover:bg-indigo-100">Stage 5 — Project Execution</Badge>
           <Badge variant="outline" className="border-amber-300 bg-amber-50 text-amber-900">Gate 4 Passed · Gate 5 Pending</Badge>
