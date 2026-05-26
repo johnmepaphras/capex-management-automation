@@ -26,6 +26,7 @@ import { Route as AuthenticatedValueChainQualityManagementRouteImport } from './
 import { Route as AuthenticatedValueChainProjectPlanningRouteImport } from './routes/_authenticated/value-chain.project-planning'
 import { Route as AuthenticatedValueChainProcurementPlanningRouteImport } from './routes/_authenticated/value-chain.procurement-planning'
 import { Route as AuthenticatedValueChainCommissioningRouteImport } from './routes/_authenticated/value-chain.commissioning'
+import { Route as AuthenticatedProjectIdRouteImport } from './routes/_authenticated/project.$id'
 import { Route as AuthenticatedMyRequestsIdRouteImport } from './routes/_authenticated/my-requests.$id'
 import { Route as AuthenticatedApprovalsIdRouteImport } from './routes/_authenticated/approvals.$id'
 
@@ -121,6 +122,11 @@ const AuthenticatedValueChainCommissioningRoute =
     path: '/value-chain/commissioning',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedProjectIdRoute = AuthenticatedProjectIdRouteImport.update({
+  id: '/project/$id',
+  path: '/project/$id',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedMyRequestsIdRoute =
   AuthenticatedMyRequestsIdRouteImport.update({
     id: '/$id',
@@ -145,6 +151,7 @@ export interface FileRoutesByFullPath {
   '/reports': typeof AuthenticatedReportsRoute
   '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
   '/my-requests/$id': typeof AuthenticatedMyRequestsIdRoute
+  '/project/$id': typeof AuthenticatedProjectIdRoute
   '/value-chain/commissioning': typeof AuthenticatedValueChainCommissioningRoute
   '/value-chain/procurement-planning': typeof AuthenticatedValueChainProcurementPlanningRoute
   '/value-chain/project-planning': typeof AuthenticatedValueChainProjectPlanningRoute
@@ -163,6 +170,7 @@ export interface FileRoutesByTo {
   '/reports': typeof AuthenticatedReportsRoute
   '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
   '/my-requests/$id': typeof AuthenticatedMyRequestsIdRoute
+  '/project/$id': typeof AuthenticatedProjectIdRoute
   '/value-chain/commissioning': typeof AuthenticatedValueChainCommissioningRoute
   '/value-chain/procurement-planning': typeof AuthenticatedValueChainProcurementPlanningRoute
   '/value-chain/project-planning': typeof AuthenticatedValueChainProjectPlanningRoute
@@ -185,6 +193,7 @@ export interface FileRoutesById {
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/approvals/$id': typeof AuthenticatedApprovalsIdRoute
   '/_authenticated/my-requests/$id': typeof AuthenticatedMyRequestsIdRoute
+  '/_authenticated/project/$id': typeof AuthenticatedProjectIdRoute
   '/_authenticated/value-chain/commissioning': typeof AuthenticatedValueChainCommissioningRoute
   '/_authenticated/value-chain/procurement-planning': typeof AuthenticatedValueChainProcurementPlanningRoute
   '/_authenticated/value-chain/project-planning': typeof AuthenticatedValueChainProjectPlanningRoute
@@ -207,6 +216,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/approvals/$id'
     | '/my-requests/$id'
+    | '/project/$id'
     | '/value-chain/commissioning'
     | '/value-chain/procurement-planning'
     | '/value-chain/project-planning'
@@ -225,6 +235,7 @@ export interface FileRouteTypes {
     | '/reports'
     | '/approvals/$id'
     | '/my-requests/$id'
+    | '/project/$id'
     | '/value-chain/commissioning'
     | '/value-chain/procurement-planning'
     | '/value-chain/project-planning'
@@ -246,6 +257,7 @@ export interface FileRouteTypes {
     | '/_authenticated/reports'
     | '/_authenticated/approvals/$id'
     | '/_authenticated/my-requests/$id'
+    | '/_authenticated/project/$id'
     | '/_authenticated/value-chain/commissioning'
     | '/_authenticated/value-chain/procurement-planning'
     | '/_authenticated/value-chain/project-planning'
@@ -383,6 +395,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedValueChainCommissioningRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/project/$id': {
+      id: '/_authenticated/project/$id'
+      path: '/project/$id'
+      fullPath: '/project/$id'
+      preLoaderRoute: typeof AuthenticatedProjectIdRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/my-requests/$id': {
       id: '/_authenticated/my-requests/$id'
       path: '/$id'
@@ -439,6 +458,7 @@ interface AuthenticatedRouteChildren {
   AuthenticatedMyRequestsRoute: typeof AuthenticatedMyRequestsRouteWithChildren
   AuthenticatedNewRequestRoute: typeof AuthenticatedNewRequestRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
+  AuthenticatedProjectIdRoute: typeof AuthenticatedProjectIdRoute
   AuthenticatedValueChainCommissioningRoute: typeof AuthenticatedValueChainCommissioningRoute
   AuthenticatedValueChainProcurementPlanningRoute: typeof AuthenticatedValueChainProcurementPlanningRoute
   AuthenticatedValueChainProjectPlanningRoute: typeof AuthenticatedValueChainProjectPlanningRoute
@@ -454,6 +474,7 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedMyRequestsRoute: AuthenticatedMyRequestsRouteWithChildren,
   AuthenticatedNewRequestRoute: AuthenticatedNewRequestRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
+  AuthenticatedProjectIdRoute: AuthenticatedProjectIdRoute,
   AuthenticatedValueChainCommissioningRoute:
     AuthenticatedValueChainCommissioningRoute,
   AuthenticatedValueChainProcurementPlanningRoute:
