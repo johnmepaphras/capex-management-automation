@@ -1,5 +1,5 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import {
   AlertTriangle,
   CheckCircle2,
@@ -144,13 +144,7 @@ function Page() {
   return (
     <PageShell
       title="Risk Management"
-      description={
-        <span className="block">
-          Project & business risk register, scenario stress-testing and Gate 3
-          readiness for project <span className="font-mono">PCB-2026-047</span> —
-          Wire Drawing Machine Upgrade, Halol.
-        </span> as any
-      }
+      description="Project & business risk register, scenario stress-testing and Gate 3 readiness for project PCB-2026-047 — Wire Drawing Machine Upgrade, Halol."
       actions={
         <div className="flex flex-wrap items-center gap-2">
           <Badge className="bg-emerald-600 text-white border-emerald-600 hover:bg-emerald-600">
@@ -666,7 +660,6 @@ function ScoreSelect({
 }
 
 // useMemoReset: run an effect when deps change (lightweight alt to useEffect for keying)
-import { useEffect } from "react";
 function useMemoReset(fn: () => void, deps: unknown[]) {
   // eslint-disable-next-line react-hooks/exhaustive-deps
   useEffect(fn, deps);
