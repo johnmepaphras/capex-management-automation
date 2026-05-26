@@ -75,10 +75,6 @@ const STAGES: StageItem[] = [
     title: "Project Execution",
     url: "/value-chain/project-planning",
     status: "unlocked",
-    children: [
-      { title: "Project Planning & Control", url: "/value-chain/project-planning" },
-      { title: "Quality Management", url: "/value-chain/quality-management" },
-    ],
   },
   {
     num: 6,
