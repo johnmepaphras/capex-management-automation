@@ -22,10 +22,13 @@ import { Route as AuthenticatedMyRequestsIndexRouteImport } from './routes/_auth
 import { Route as AuthenticatedApprovalsIndexRouteImport } from './routes/_authenticated/approvals.index'
 import { Route as AuthenticatedValueChainVendorSelectionRouteImport } from './routes/_authenticated/value-chain.vendor-selection'
 import { Route as AuthenticatedValueChainSnaggingRouteImport } from './routes/_authenticated/value-chain.snagging'
+import { Route as AuthenticatedValueChainRiskManagementRouteImport } from './routes/_authenticated/value-chain.risk-management'
 import { Route as AuthenticatedValueChainQualityManagementRouteImport } from './routes/_authenticated/value-chain.quality-management'
 import { Route as AuthenticatedValueChainProjectPlanningRouteImport } from './routes/_authenticated/value-chain.project-planning'
 import { Route as AuthenticatedValueChainProcurementPlanningRouteImport } from './routes/_authenticated/value-chain.procurement-planning'
 import { Route as AuthenticatedValueChainCommissioningRouteImport } from './routes/_authenticated/value-chain.commissioning'
+import { Route as AuthenticatedValueChainAssetManagementRouteImport } from './routes/_authenticated/value-chain.asset-management'
+import { Route as AuthenticatedProjectIdRouteImport } from './routes/_authenticated/project.$id'
 import { Route as AuthenticatedMyRequestsIdRouteImport } from './routes/_authenticated/my-requests.$id'
 import { Route as AuthenticatedApprovalsIdRouteImport } from './routes/_authenticated/approvals.$id'
 
@@ -97,6 +100,12 @@ const AuthenticatedValueChainSnaggingRoute =
     path: '/value-chain/snagging',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedValueChainRiskManagementRoute =
+  AuthenticatedValueChainRiskManagementRouteImport.update({
+    id: '/value-chain/risk-management',
+    path: '/value-chain/risk-management',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
 const AuthenticatedValueChainQualityManagementRoute =
   AuthenticatedValueChainQualityManagementRouteImport.update({
     id: '/value-chain/quality-management',
@@ -121,6 +130,17 @@ const AuthenticatedValueChainCommissioningRoute =
     path: '/value-chain/commissioning',
     getParentRoute: () => AuthenticatedRoute,
   } as any)
+const AuthenticatedValueChainAssetManagementRoute =
+  AuthenticatedValueChainAssetManagementRouteImport.update({
+    id: '/value-chain/asset-management',
+    path: '/value-chain/asset-management',
+    getParentRoute: () => AuthenticatedRoute,
+  } as any)
+const AuthenticatedProjectIdRoute = AuthenticatedProjectIdRouteImport.update({
+  id: '/project/$id',
+  path: '/project/$id',
+  getParentRoute: () => AuthenticatedRoute,
+} as any)
 const AuthenticatedMyRequestsIdRoute =
   AuthenticatedMyRequestsIdRouteImport.update({
     id: '/$id',
@@ -145,10 +165,13 @@ export interface FileRoutesByFullPath {
   '/reports': typeof AuthenticatedReportsRoute
   '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
   '/my-requests/$id': typeof AuthenticatedMyRequestsIdRoute
+  '/project/$id': typeof AuthenticatedProjectIdRoute
+  '/value-chain/asset-management': typeof AuthenticatedValueChainAssetManagementRoute
   '/value-chain/commissioning': typeof AuthenticatedValueChainCommissioningRoute
   '/value-chain/procurement-planning': typeof AuthenticatedValueChainProcurementPlanningRoute
   '/value-chain/project-planning': typeof AuthenticatedValueChainProjectPlanningRoute
   '/value-chain/quality-management': typeof AuthenticatedValueChainQualityManagementRoute
+  '/value-chain/risk-management': typeof AuthenticatedValueChainRiskManagementRoute
   '/value-chain/snagging': typeof AuthenticatedValueChainSnaggingRoute
   '/value-chain/vendor-selection': typeof AuthenticatedValueChainVendorSelectionRoute
   '/approvals/': typeof AuthenticatedApprovalsIndexRoute
@@ -163,10 +186,13 @@ export interface FileRoutesByTo {
   '/reports': typeof AuthenticatedReportsRoute
   '/approvals/$id': typeof AuthenticatedApprovalsIdRoute
   '/my-requests/$id': typeof AuthenticatedMyRequestsIdRoute
+  '/project/$id': typeof AuthenticatedProjectIdRoute
+  '/value-chain/asset-management': typeof AuthenticatedValueChainAssetManagementRoute
   '/value-chain/commissioning': typeof AuthenticatedValueChainCommissioningRoute
   '/value-chain/procurement-planning': typeof AuthenticatedValueChainProcurementPlanningRoute
   '/value-chain/project-planning': typeof AuthenticatedValueChainProjectPlanningRoute
   '/value-chain/quality-management': typeof AuthenticatedValueChainQualityManagementRoute
+  '/value-chain/risk-management': typeof AuthenticatedValueChainRiskManagementRoute
   '/value-chain/snagging': typeof AuthenticatedValueChainSnaggingRoute
   '/value-chain/vendor-selection': typeof AuthenticatedValueChainVendorSelectionRoute
   '/approvals': typeof AuthenticatedApprovalsIndexRoute
@@ -185,10 +211,13 @@ export interface FileRoutesById {
   '/_authenticated/reports': typeof AuthenticatedReportsRoute
   '/_authenticated/approvals/$id': typeof AuthenticatedApprovalsIdRoute
   '/_authenticated/my-requests/$id': typeof AuthenticatedMyRequestsIdRoute
+  '/_authenticated/project/$id': typeof AuthenticatedProjectIdRoute
+  '/_authenticated/value-chain/asset-management': typeof AuthenticatedValueChainAssetManagementRoute
   '/_authenticated/value-chain/commissioning': typeof AuthenticatedValueChainCommissioningRoute
   '/_authenticated/value-chain/procurement-planning': typeof AuthenticatedValueChainProcurementPlanningRoute
   '/_authenticated/value-chain/project-planning': typeof AuthenticatedValueChainProjectPlanningRoute
   '/_authenticated/value-chain/quality-management': typeof AuthenticatedValueChainQualityManagementRoute
+  '/_authenticated/value-chain/risk-management': typeof AuthenticatedValueChainRiskManagementRoute
   '/_authenticated/value-chain/snagging': typeof AuthenticatedValueChainSnaggingRoute
   '/_authenticated/value-chain/vendor-selection': typeof AuthenticatedValueChainVendorSelectionRoute
   '/_authenticated/approvals/': typeof AuthenticatedApprovalsIndexRoute
@@ -207,10 +236,13 @@ export interface FileRouteTypes {
     | '/reports'
     | '/approvals/$id'
     | '/my-requests/$id'
+    | '/project/$id'
+    | '/value-chain/asset-management'
     | '/value-chain/commissioning'
     | '/value-chain/procurement-planning'
     | '/value-chain/project-planning'
     | '/value-chain/quality-management'
+    | '/value-chain/risk-management'
     | '/value-chain/snagging'
     | '/value-chain/vendor-selection'
     | '/approvals/'
@@ -225,10 +257,13 @@ export interface FileRouteTypes {
     | '/reports'
     | '/approvals/$id'
     | '/my-requests/$id'
+    | '/project/$id'
+    | '/value-chain/asset-management'
     | '/value-chain/commissioning'
     | '/value-chain/procurement-planning'
     | '/value-chain/project-planning'
     | '/value-chain/quality-management'
+    | '/value-chain/risk-management'
     | '/value-chain/snagging'
     | '/value-chain/vendor-selection'
     | '/approvals'
@@ -246,10 +281,13 @@ export interface FileRouteTypes {
     | '/_authenticated/reports'
     | '/_authenticated/approvals/$id'
     | '/_authenticated/my-requests/$id'
+    | '/_authenticated/project/$id'
+    | '/_authenticated/value-chain/asset-management'
     | '/_authenticated/value-chain/commissioning'
     | '/_authenticated/value-chain/procurement-planning'
     | '/_authenticated/value-chain/project-planning'
     | '/_authenticated/value-chain/quality-management'
+    | '/_authenticated/value-chain/risk-management'
     | '/_authenticated/value-chain/snagging'
     | '/_authenticated/value-chain/vendor-selection'
     | '/_authenticated/approvals/'
@@ -355,6 +393,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof AuthenticatedValueChainSnaggingRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
+    '/_authenticated/value-chain/risk-management': {
+      id: '/_authenticated/value-chain/risk-management'
+      path: '/value-chain/risk-management'
+      fullPath: '/value-chain/risk-management'
+      preLoaderRoute: typeof AuthenticatedValueChainRiskManagementRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
     '/_authenticated/value-chain/quality-management': {
       id: '/_authenticated/value-chain/quality-management'
       path: '/value-chain/quality-management'
@@ -381,6 +426,20 @@ declare module '@tanstack/react-router' {
       path: '/value-chain/commissioning'
       fullPath: '/value-chain/commissioning'
       preLoaderRoute: typeof AuthenticatedValueChainCommissioningRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/value-chain/asset-management': {
+      id: '/_authenticated/value-chain/asset-management'
+      path: '/value-chain/asset-management'
+      fullPath: '/value-chain/asset-management'
+      preLoaderRoute: typeof AuthenticatedValueChainAssetManagementRouteImport
+      parentRoute: typeof AuthenticatedRoute
+    }
+    '/_authenticated/project/$id': {
+      id: '/_authenticated/project/$id'
+      path: '/project/$id'
+      fullPath: '/project/$id'
+      preLoaderRoute: typeof AuthenticatedProjectIdRouteImport
       parentRoute: typeof AuthenticatedRoute
     }
     '/_authenticated/my-requests/$id': {
@@ -439,10 +498,13 @@ interface AuthenticatedRouteChildren {
   AuthenticatedMyRequestsRoute: typeof AuthenticatedMyRequestsRouteWithChildren
   AuthenticatedNewRequestRoute: typeof AuthenticatedNewRequestRoute
   AuthenticatedReportsRoute: typeof AuthenticatedReportsRoute
+  AuthenticatedProjectIdRoute: typeof AuthenticatedProjectIdRoute
+  AuthenticatedValueChainAssetManagementRoute: typeof AuthenticatedValueChainAssetManagementRoute
   AuthenticatedValueChainCommissioningRoute: typeof AuthenticatedValueChainCommissioningRoute
   AuthenticatedValueChainProcurementPlanningRoute: typeof AuthenticatedValueChainProcurementPlanningRoute
   AuthenticatedValueChainProjectPlanningRoute: typeof AuthenticatedValueChainProjectPlanningRoute
   AuthenticatedValueChainQualityManagementRoute: typeof AuthenticatedValueChainQualityManagementRoute
+  AuthenticatedValueChainRiskManagementRoute: typeof AuthenticatedValueChainRiskManagementRoute
   AuthenticatedValueChainSnaggingRoute: typeof AuthenticatedValueChainSnaggingRoute
   AuthenticatedValueChainVendorSelectionRoute: typeof AuthenticatedValueChainVendorSelectionRoute
 }
@@ -454,6 +516,9 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
   AuthenticatedMyRequestsRoute: AuthenticatedMyRequestsRouteWithChildren,
   AuthenticatedNewRequestRoute: AuthenticatedNewRequestRoute,
   AuthenticatedReportsRoute: AuthenticatedReportsRoute,
+  AuthenticatedProjectIdRoute: AuthenticatedProjectIdRoute,
+  AuthenticatedValueChainAssetManagementRoute:
+    AuthenticatedValueChainAssetManagementRoute,
   AuthenticatedValueChainCommissioningRoute:
     AuthenticatedValueChainCommissioningRoute,
   AuthenticatedValueChainProcurementPlanningRoute:
@@ -462,6 +527,8 @@ const AuthenticatedRouteChildren: AuthenticatedRouteChildren = {
     AuthenticatedValueChainProjectPlanningRoute,
   AuthenticatedValueChainQualityManagementRoute:
     AuthenticatedValueChainQualityManagementRoute,
+  AuthenticatedValueChainRiskManagementRoute:
+    AuthenticatedValueChainRiskManagementRoute,
   AuthenticatedValueChainSnaggingRoute: AuthenticatedValueChainSnaggingRoute,
   AuthenticatedValueChainVendorSelectionRoute:
     AuthenticatedValueChainVendorSelectionRoute,
@@ -479,3 +546,13 @@ const rootRouteChildren: RootRouteChildren = {
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)
   ._addFileTypes<FileRouteTypes>()
+
+import type { getRouter } from './router.tsx'
+import type { startInstance } from './start.ts'
+declare module '@tanstack/react-start' {
+  interface Register {
+    ssr: true
+    router: Awaited<ReturnType<typeof getRouter>>
+    config: Awaited<ReturnType<typeof startInstance.getOptions>>
+  }
+}

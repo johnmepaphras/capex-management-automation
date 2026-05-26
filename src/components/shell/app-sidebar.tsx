@@ -6,15 +6,9 @@ import {
   CheckSquare,
   BarChart3,
   Settings,
-  Truck,
-  HardHat,
-  PackageCheck,
-  Users,
-  ClipboardList,
-  GanttChart,
-  BadgeCheck,
-  Power,
-  Wrench,
+  Workflow,
+  Lock,
+  Check,
 } from "lucide-react";
 import {
   Sidebar,
@@ -44,6 +38,7 @@ interface NavItem {
 
 const NAV: NavItem[] = [
   { title: "Dashboard", url: "/dashboard", icon: LayoutDashboard },
+  { title: "Project Lifecycle", url: "/project/PCB-2026-047", icon: Workflow },
   { title: "My Requests", url: "/my-requests", icon: FileText },
   { title: "New Request", url: "/new-request", icon: FilePlus2 },
   { title: "Approvals", url: "/approvals", icon: CheckSquare, badge: 7 },
@@ -51,42 +46,65 @@ const NAV: NavItem[] = [
   { title: "Admin", url: "/admin", icon: Settings, adminOnly: true },
 ];
 
-interface UpcomingItem {
+type StageStatus = "completed" | "active" | "unlocked" | "locked";
+
+interface StageItem {
+  num: number;
   title: string;
-  icon: React.ComponentType<{ className?: string }>;
-  children: {
-    title: string;
-    icon: React.ComponentType<{ className?: string }>;
-    url: string;
-  }[];
+  url: string;
+  status: StageStatus;
+  children?: { title: string; url: string }[];
 }
 
-const UPCOMING: UpcomingItem[] = [
+const STAGES: StageItem[] = [
+  { num: 1, title: "Need Assessment", url: "/new-request", status: "completed" },
+  { num: 2, title: "Financial Planning", url: "/approvals", status: "completed" },
+  { num: 3, title: "Risk Management", url: "/value-chain/risk-management", status: "active" },
   {
+    num: 4,
     title: "Sourcing & Vendors",
-    icon: Truck,
+    url: "/value-chain/vendor-selection",
+    status: "unlocked",
     children: [
-      { title: "Vendor Selection", icon: Users, url: "/value-chain/vendor-selection" },
-      { title: "Procurement Planning", icon: ClipboardList, url: "/value-chain/procurement-planning" },
+      { title: "Vendor Selection", url: "/value-chain/vendor-selection" },
+      { title: "Procurement Planning", url: "/value-chain/procurement-planning" },
     ],
   },
   {
+    num: 5,
     title: "Project Execution",
-    icon: HardHat,
+    url: "/value-chain/project-planning",
+    status: "unlocked",
     children: [
-      { title: "Project Planning & Control", icon: GanttChart, url: "/value-chain/project-planning" },
-      { title: "Quality Management", icon: BadgeCheck, url: "/value-chain/quality-management" },
+      { title: "Project Planning & Control", url: "/value-chain/project-planning" },
+      { title: "Quality Management", url: "/value-chain/quality-management" },
     ],
   },
   {
+    num: 6,
     title: "Closure & Handover",
-    icon: PackageCheck,
+    url: "/value-chain/commissioning",
+    status: "unlocked",
     children: [
-      { title: "Commissioning of Machinery", icon: Power, url: "/value-chain/commissioning" },
-      { title: "Snagging & Remediation", icon: Wrench, url: "/value-chain/snagging" },
+      { title: "Commissioning of Machinery", url: "/value-chain/commissioning" },
+      { title: "Snagging & Remediation", url: "/value-chain/snagging" },
     ],
   },
+  { num: 7, title: "Asset Management", url: "/value-chain/asset-management", status: "locked" },
 ];
+
+function stageBadgeClasses(status: StageStatus) {
+  switch (status) {
+    case "completed":
+      return "bg-emerald-500 text-white border-emerald-500";
+    case "active":
+      return "bg-accent text-accent-foreground border-accent ring-2 ring-accent/30";
+    case "locked":
+      return "bg-muted text-muted-foreground border-border";
+    default:
+      return "bg-background text-foreground border-border";
+  }
+}
 
 export function AppSidebar() {
   const { state } = useSidebar();
@@ -161,38 +179,83 @@ export function AppSidebar() {
           )}
           <SidebarGroupContent>
             <SidebarMenu>
-              {UPCOMING.map((item) => (
-                <SidebarMenuItem key={item.title} className="flex-col items-stretch">
-                  <SidebarMenuButton
-                    tooltip={item.title}
-                    className="h-10 rounded-md"
-                  >
-                    <item.icon className="h-4 w-4 shrink-0 text-accent" />
-                    {!collapsed && (
-                      <span className="flex-1 truncate text-sm font-medium">{item.title}</span>
+              {STAGES.map((stage) => {
+                const locked = stage.status === "locked";
+                const active =
+                  pathname === stage.url || pathname.startsWith(stage.url + "/");
+                const badge = (
+                  <span
+                    className={cn(
+                      "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-semibold",
+                      stageBadgeClasses(stage.status),
                     )}
-                  </SidebarMenuButton>
-                  {!collapsed && (
-                    <div className="ml-5 mt-0.5 flex flex-col gap-0.5 border-l border-sidebar-border/60 pl-2">
-                      {item.children.map((child) => (
-                        <Link
-                          key={child.title}
-                          to={child.url}
+                  >
+                    {stage.status === "completed" ? (
+                      <Check className="h-3 w-3" />
+                    ) : (
+                      stage.num
+                    )}
+                  </span>
+                );
+                const inner = (
+                  <div className="flex w-full items-center gap-2.5">
+                    {badge}
+                    {!collapsed && (
+                      <>
+                        <span
                           className={cn(
-                            "flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
-                            pathname === child.url
-                              ? "bg-sidebar-accent text-sidebar-accent-foreground"
-                              : "text-muted-foreground",
+                            "flex-1 truncate text-sm",
+                            locked ? "text-muted-foreground" : "",
+                            stage.status === "active" && "font-medium",
                           )}
                         >
-                          <child.icon className="h-3.5 w-3.5 shrink-0" />
-                          <span className="truncate">{child.title}</span>
-                        </Link>
-                      ))}
-                    </div>
-                  )}
-                </SidebarMenuItem>
-              ))}
+                          {stage.title}
+                        </span>
+                        {locked && (
+                          <Lock className="h-3 w-3 shrink-0 text-muted-foreground" />
+                        )}
+                      </>
+                    )}
+                  </div>
+                );
+                return (
+                  <SidebarMenuItem key={stage.num} className="flex-col items-stretch">
+                    <SidebarMenuButton
+                      asChild={!locked}
+                      isActive={active}
+                      tooltip={`Stage ${stage.num} — ${stage.title}`}
+                      className={cn(
+                        "h-10 rounded-md",
+                        locked && "cursor-not-allowed opacity-60 hover:bg-transparent",
+                      )}
+                    >
+                      {locked ? (
+                        <div>{inner}</div>
+                      ) : (
+                        <Link to={stage.url}>{inner}</Link>
+                      )}
+                    </SidebarMenuButton>
+                    {!collapsed && stage.children && (
+                      <div className="ml-8 mt-0.5 flex flex-col gap-0.5 border-l border-sidebar-border/60 pl-2">
+                        {stage.children.map((child) => (
+                          <Link
+                            key={child.url}
+                            to={child.url}
+                            className={cn(
+                              "flex items-center gap-2 rounded-md px-2 py-1.5 text-left text-xs transition-colors hover:bg-sidebar-accent hover:text-sidebar-accent-foreground",
+                              pathname === child.url
+                                ? "bg-sidebar-accent text-sidebar-accent-foreground"
+                                : "text-muted-foreground",
+                            )}
+                          >
+                            <span className="truncate">{child.title}</span>
+                          </Link>
+                        ))}
+                      </div>
+                    )}
+                  </SidebarMenuItem>
+                );
+              })}
             </SidebarMenu>
           </SidebarGroupContent>
         </SidebarGroup>
