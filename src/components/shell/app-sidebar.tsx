@@ -79,12 +79,8 @@ const STAGES: StageItem[] = [
   {
     num: 6,
     title: "Closure & Handover",
-    url: "/value-chain/commissioning",
+    url: "/value-chain/snagging",
     status: "unlocked",
-    children: [
-      { title: "Commissioning of Machinery", url: "/value-chain/commissioning" },
-      { title: "Snagging & Remediation", url: "/value-chain/snagging" },
-    ],
   },
   { num: 7, title: "Asset Management", url: "/value-chain/asset-management", status: "locked" },
 ];
