@@ -9,6 +9,13 @@ import {
   Workflow,
   Lock,
   Check,
+  ClipboardList,
+  Wallet,
+  ShieldAlert,
+  Truck,
+  HardHat,
+  PackageCheck,
+  Boxes,
 } from "lucide-react";
 import {
   Sidebar,
@@ -53,18 +60,20 @@ interface StageItem {
   title: string;
   url: string;
   status: StageStatus;
+  icon: React.ComponentType<{ className?: string }>;
   children?: { title: string; url: string }[];
 }
 
 const STAGES: StageItem[] = [
-  { num: 1, title: "Need Assessment", url: "/new-request", status: "completed" },
-  { num: 2, title: "Financial Planning", url: "/approvals", status: "completed" },
-  { num: 3, title: "Risk Management", url: "/value-chain/risk-management", status: "active" },
+  { num: 1, title: "Need Assessment", url: "/new-request", status: "completed", icon: ClipboardList },
+  { num: 2, title: "Financial Planning", url: "/approvals", status: "completed", icon: Wallet },
+  { num: 3, title: "Risk Management", url: "/value-chain/risk-management", status: "active", icon: ShieldAlert },
   {
     num: 4,
     title: "Sourcing & Vendors",
     url: "/value-chain/vendor-selection",
     status: "unlocked",
+    icon: Truck,
     children: [
       { title: "Vendor Selection", url: "/value-chain/vendor-selection" },
       { title: "Procurement Planning", url: "/value-chain/procurement-planning" },
@@ -75,14 +84,16 @@ const STAGES: StageItem[] = [
     title: "Project Execution",
     url: "/value-chain/project-planning",
     status: "unlocked",
+    icon: HardHat,
   },
   {
     num: 6,
     title: "Closure & Handover",
     url: "/value-chain/snagging",
     status: "unlocked",
+    icon: PackageCheck,
   },
-  { num: 7, title: "Asset Management", url: "/value-chain/asset-management", status: "unlocked" },
+  { num: 7, title: "Asset Management", url: "/value-chain/asset-management", status: "unlocked", icon: Boxes },
 ];
 
 function stageBadgeClasses(status: StageStatus) {
@@ -194,6 +205,16 @@ export function AppSidebar() {
                     {badge}
                     {!collapsed && (
                       <>
+                        <stage.icon
+                          className={cn(
+                            "h-4 w-4 shrink-0",
+                            stage.status === "active"
+                              ? "text-accent"
+                              : stage.status === "completed"
+                                ? "text-emerald-600"
+                                : "text-muted-foreground",
+                          )}
+                        />
                         <span
                           className={cn(
                             "flex-1 truncate text-sm",
