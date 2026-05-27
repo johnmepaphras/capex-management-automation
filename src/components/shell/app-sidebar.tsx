@@ -82,7 +82,7 @@ const STAGES: StageItem[] = [
     url: "/value-chain/snagging",
     status: "unlocked",
   },
-  { num: 7, title: "Asset Management", url: "/value-chain/asset-management", status: "locked" },
+  { num: 7, title: "Asset Management", url: "/value-chain/asset-management", status: "unlocked" },
 ];
 
 function stageBadgeClasses(status: StageStatus) {
