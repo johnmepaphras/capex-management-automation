@@ -186,35 +186,20 @@ export function AppSidebar() {
                 const locked = stage.status === "locked";
                 const active =
                   pathname === stage.url || pathname.startsWith(stage.url + "/");
-                const badge = (
-                  <span
-                    className={cn(
-                      "flex h-6 w-6 shrink-0 items-center justify-center rounded-full border text-[10px] font-semibold",
-                      stageBadgeClasses(stage.status),
-                    )}
-                  >
-                    {stage.status === "completed" ? (
-                      <Check className="h-3 w-3" />
-                    ) : (
-                      stage.num
-                    )}
-                  </span>
-                );
                 const inner = (
                   <div className="flex w-full items-center gap-2.5">
-                    {badge}
+                    <stage.icon
+                      className={cn(
+                        "h-4 w-4 shrink-0",
+                        stage.status === "active"
+                          ? "text-accent"
+                          : stage.status === "completed"
+                            ? "text-emerald-600"
+                            : "text-muted-foreground",
+                      )}
+                    />
                     {!collapsed && (
                       <>
-                        <stage.icon
-                          className={cn(
-                            "h-4 w-4 shrink-0",
-                            stage.status === "active"
-                              ? "text-accent"
-                              : stage.status === "completed"
-                                ? "text-emerald-600"
-                                : "text-muted-foreground",
-                          )}
-                        />
                         <span
                           className={cn(
                             "flex-1 truncate text-sm",
