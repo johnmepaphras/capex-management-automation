@@ -379,53 +379,95 @@ function RegisterTab() {
 
 // ── Heat Map ─────────────────────────────────────────────────────────────────
 function HeatMap({ risks }: { risks: Risk[] }) {
-  // 5x5 grid: rows = likelihood 5→1 (top to bottom), cols = impact 1→5 (left to right)
-  const cells: { l: Score; i: Score; tier: Tier; ids: string[] }[] = [];
-  for (let l = 5; l >= 1; l--) {
-    for (let i = 1; i <= 5; i++) {
-      const tier = tierFor(l as Score, i as Score);
-      const ids = risks.filter((r) => r.likelihood === l && r.impact === i).map((r) => r.id);
-      cells.push({ l: l as Score, i: i as Score, tier, ids });
-    }
-  }
+  // Rows = likelihood 5→1 (top → bottom). Cols = impact 1→5 (left → right).
+  const likelihoods: Score[] = [5, 4, 3, 2, 1];
+  const impacts: Score[] = [1, 2, 3, 4, 5];
+  const impactLabels = ["Insignificant", "Minor", "Moderate", "Major", "Severe"];
+  const likelihoodShort = ["Rare", "Unlikely", "Possible", "Likely", "Almost Certain"];
+
   return (
-    <div className="flex gap-2">
-      <div className="flex flex-col justify-between py-2 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-        <span>High</span>
-        <span className="-rotate-90 origin-center">Likelihood</span>
-        <span>Low</span>
+    <div
+      className="grid gap-2"
+      style={{ gridTemplateColumns: "auto auto 1fr", gridTemplateRows: "1fr auto" }}
+    >
+      {/* Y-axis label (vertical) */}
+      <div className="flex items-center justify-center">
+        <span className="-rotate-90 whitespace-nowrap text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
+          Likelihood →
+        </span>
       </div>
-      <div className="flex-1">
-        <div className="grid grid-cols-5 gap-1">
-          {cells.map((c) => (
-            <div
-              key={`${c.l}-${c.i}`}
-              className={cn(
-                "relative aspect-square min-h-[64px] rounded-md border p-1.5 flex flex-wrap content-start gap-1",
-                tierClasses(c.tier),
-                "opacity-90",
-              )}
-              title={`L${c.l} × I${c.i} — ${c.tier}`}
-            >
-              {c.ids.map((id) => (
-                <span
-                  key={id}
-                  className="inline-flex h-5 items-center rounded-full bg-background/95 px-1.5 text-[9px] font-mono font-semibold text-foreground shadow-sm"
-                >
-                  {id}
+
+      {/* Y-axis score ticks */}
+      <div className="grid grid-rows-5 gap-1.5 py-px">
+        {likelihoods.map((l) => (
+          <div
+            key={l}
+            className="flex min-h-[72px] flex-col items-end justify-center gap-0.5 pr-1 text-right"
+          >
+            <span className="font-mono text-[11px] font-bold text-foreground">{l}</span>
+            <span className="text-[9px] uppercase tracking-wider text-muted-foreground">
+              {likelihoodShort[l - 1]}
+            </span>
+          </div>
+        ))}
+      </div>
+
+      {/* Heat-map grid (5 × 5 quadrants) */}
+      <div
+        className="grid gap-1.5 rounded-lg border bg-muted/30 p-1.5"
+        style={{ gridTemplateColumns: "repeat(5, minmax(0, 1fr))", gridTemplateRows: "repeat(5, minmax(72px, 1fr))" }}
+      >
+        {likelihoods.map((l) =>
+          impacts.map((i) => {
+            const tier = tierFor(l, i);
+            const ids = risks.filter((r) => r.likelihood === l && r.impact === i).map((r) => r.id);
+            return (
+              <div
+                key={`${l}-${i}`}
+                className={cn(
+                  "relative rounded-md border shadow-sm transition-colors",
+                  tierClasses(tier),
+                )}
+                title={`L${l} × I${i} = ${l * i} — ${tier}`}
+              >
+                {/* score watermark */}
+                <span className="pointer-events-none absolute right-1.5 top-1 font-mono text-[10px] font-bold opacity-50">
+                  {l * i}
                 </span>
-              ))}
+                {/* positioned ID labels */}
+                <div className="absolute inset-0 flex flex-wrap content-center items-center justify-center gap-1 p-1.5">
+                  {ids.map((id) => (
+                    <span
+                      key={id}
+                      className="inline-flex h-5 items-center rounded-full bg-background/95 px-2 font-mono text-[10px] font-semibold text-foreground shadow ring-1 ring-black/5"
+                    >
+                      {id}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            );
+          }),
+        )}
+      </div>
+
+      {/* spacer under Y-axis label & ticks */}
+      <div />
+      <div />
+
+      {/* X-axis labels */}
+      <div className="flex flex-col gap-1">
+        <div className="grid grid-cols-5 gap-1.5">
+          {impacts.map((i) => (
+            <div key={i} className="flex flex-col items-center gap-0.5">
+              <span className="font-mono text-[11px] font-bold text-foreground">{i}</span>
+              <span className="text-[9px] uppercase tracking-wider text-muted-foreground">
+                {impactLabels[i - 1]}
+              </span>
             </div>
           ))}
         </div>
-        <div className="mt-1 grid grid-cols-5 gap-1 text-center text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
-          <span>Insig.</span>
-          <span>Minor</span>
-          <span>Moderate</span>
-          <span>Major</span>
-          <span>Severe</span>
-        </div>
-        <p className="mt-1 text-center text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+        <p className="text-center text-[10px] font-semibold uppercase tracking-[0.18em] text-muted-foreground">
           Impact →
         </p>
       </div>
