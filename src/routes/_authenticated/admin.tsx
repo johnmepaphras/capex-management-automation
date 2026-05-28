@@ -9,6 +9,7 @@ import { FinancialTab } from "@/components/admin/financial-tab";
 import { NotificationsTab } from "@/components/admin/notifications-tab";
 import { AuditTab } from "@/components/admin/audit-tab";
 import { SystemTab } from "@/components/admin/system-tab";
+import { IntegrationsTab } from "@/components/admin/integrations-tab";
 
 export const Route = createFileRoute("/_authenticated/admin")({
   beforeLoad: () => {
@@ -31,6 +32,7 @@ const TABS = [
   { id: "users", label: "Users" },
   { id: "workflow", label: "Workflow Config" },
   { id: "financial", label: "Financial Settings" },
+  { id: "integrations", label: "Integrations" },
   { id: "notifications", label: "Notifications" },
   { id: "audit", label: "Audit Log" },
   { id: "system", label: "System" },
@@ -72,6 +74,7 @@ function AdminPage() {
         <TabsContent value="users"><UsersTab /></TabsContent>
         <TabsContent value="workflow"><WorkflowTab /></TabsContent>
         <TabsContent value="financial"><FinancialTab /></TabsContent>
+        <TabsContent value="integrations"><IntegrationsTab /></TabsContent>
         <TabsContent value="notifications"><NotificationsTab /></TabsContent>
         <TabsContent value="audit"><AuditTab /></TabsContent>
         <TabsContent value="system"><SystemTab /></TabsContent>

@@ -1,5 +1,16 @@
 import { createFileRoute } from "@tanstack/react-router";
-import { Calendar, Package, Truck, AlertCircle, CheckCircle2 } from "lucide-react";
+import {
+  Calendar,
+  Package,
+  Truck,
+  AlertCircle,
+  CheckCircle2,
+  Database,
+  RefreshCw,
+  ArrowDownToLine,
+  Settings2,
+} from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { PageShell } from "@/components/shell/page-shell";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -22,6 +33,7 @@ export const Route = createFileRoute("/_authenticated/value-chain/procurement-pl
 const POS = [
   {
     id: "PO-2026-1188",
+    sapDoc: "4500098721",
     vendor: "Schuler India Pvt Ltd",
     item: "Robotic Coiling Cell (Line A)",
     value: 825_000_000,
@@ -31,6 +43,7 @@ const POS = [
   },
   {
     id: "PO-2026-1189",
+    sapDoc: "4500098722",
     vendor: "Schuler India Pvt Ltd",
     item: "Robotic Coiling Cell (Line B)",
     value: 660_000_000,
@@ -40,6 +53,7 @@ const POS = [
   },
   {
     id: "PO-2026-1192",
+    sapDoc: "4500098815",
     vendor: "ABB India",
     item: "ACS880 Drives & Switchgear",
     value: 142_000_000,
@@ -49,6 +63,7 @@ const POS = [
   },
   {
     id: "PO-2026-1196",
+    sapDoc: "4500099041",
     vendor: "Festo Controls",
     item: "Pneumatic Actuator Sets",
     value: 38_000_000,
@@ -81,6 +96,45 @@ function Page() {
         </>
       }
     >
+      {/* ERP integration banner — POs are sourced from SAP S/4HANA */}
+      <Card className="border-[#0FAAFF]/30 bg-gradient-to-r from-[#0FAAFF]/5 to-transparent">
+        <CardContent className="flex flex-wrap items-center justify-between gap-4 p-4">
+          <div className="flex items-start gap-3">
+            <span className="grid h-10 w-10 place-items-center rounded-md bg-[#0FAAFF]/15 text-[#0FAAFF]">
+              <Database className="h-5 w-5" />
+            </span>
+            <div>
+              <div className="flex flex-wrap items-center gap-2">
+                <p className="text-sm font-semibold text-foreground">
+                  Connected to SAP S/4HANA · ERP of Record
+                </p>
+                <Badge className="gap-1 border-emerald-500/40 bg-emerald-500/10 text-[10px] text-emerald-700 dark:text-emerald-400">
+                  <CheckCircle2 className="h-3 w-3" /> Live
+                </Badge>
+              </div>
+              <p className="text-xs text-muted-foreground">
+                Purchase Orders are pulled from{" "}
+                <span className="font-mono">API_PURCHASEORDER_PROCESS_SRV</span> · Client 400 · PRD.
+                Last sync: <span className="font-medium text-foreground">Today · 09:42 IST</span> · 12 POs · 0 errors.
+              </p>
+            </div>
+          </div>
+          <div className="flex items-center gap-2">
+            <Button size="sm" variant="outline">
+              <ArrowDownToLine className="mr-1.5 h-3.5 w-3.5" /> Import POs from SAP
+            </Button>
+            <Button size="sm" variant="ghost">
+              <RefreshCw className="mr-1.5 h-3.5 w-3.5" /> Sync now
+            </Button>
+            <Link to="/admin" className="inline-flex">
+              <Button size="sm" variant="ghost">
+                <Settings2 className="mr-1.5 h-3.5 w-3.5" /> Manage
+              </Button>
+            </Link>
+          </div>
+        </CardContent>
+      </Card>
+
       <div className="grid gap-4 md:grid-cols-4">
         <Card>
           <CardHeader className="pb-2">
@@ -131,13 +185,18 @@ function Page() {
       <div className="grid gap-4 lg:grid-cols-3">
         <Card className="lg:col-span-2">
           <CardHeader>
-            <CardTitle className="text-sm font-medium">Active Purchase Orders</CardTitle>
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm font-medium">Active Purchase Orders</CardTitle>
+              <span className="inline-flex items-center gap-1 text-[10px] uppercase tracking-wider text-muted-foreground">
+                <Database className="h-3 w-3 text-[#0FAAFF]" /> Source: SAP S/4HANA
+              </span>
+            </div>
           </CardHeader>
           <CardContent>
             <Table>
               <TableHeader>
                 <TableRow>
-                  <TableHead>PO</TableHead>
+                  <TableHead>PO / SAP Doc</TableHead>
                   <TableHead>Item</TableHead>
                   <TableHead>Value</TableHead>
                   <TableHead>ETA</TableHead>
@@ -151,6 +210,10 @@ function Page() {
                     <TableCell>
                       <p className="font-mono text-xs">{p.id}</p>
                       <p className="text-[11px] text-muted-foreground">{p.vendor}</p>
+                      <p className="mt-0.5 inline-flex items-center gap-1 text-[10px] text-[#0FAAFF]">
+                        <Database className="h-2.5 w-2.5" />
+                        SAP #{p.sapDoc}
+                      </p>
                     </TableCell>
                     <TableCell className="text-sm">{p.item}</TableCell>
                     <TableCell className="font-mono text-xs">{formatINR(p.value)}</TableCell>
