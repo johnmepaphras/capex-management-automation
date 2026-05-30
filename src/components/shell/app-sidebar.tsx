@@ -61,7 +61,7 @@ interface StageItem {
   url: string;
   status: StageStatus;
   icon: React.ComponentType<{ className?: string }>;
-  comment?: string;
+  
   children?: { title: string; url: string }[];
 }
 
