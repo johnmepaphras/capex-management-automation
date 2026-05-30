@@ -231,7 +231,7 @@ export function AppSidebar() {
                       isActive={active}
                       tooltip={`Stage ${stage.num} — ${stage.title}`}
                       className={cn(
-                        "h-10 rounded-md",
+                        "min-h-10 h-auto py-2 rounded-md",
                         locked && "cursor-not-allowed opacity-60 hover:bg-transparent",
                       )}
                     >
