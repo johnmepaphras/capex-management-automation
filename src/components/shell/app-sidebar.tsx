@@ -61,12 +61,13 @@ interface StageItem {
   url: string;
   status: StageStatus;
   icon: React.ComponentType<{ className?: string }>;
+  comment?: string;
   children?: { title: string; url: string }[];
 }
 
 const STAGES: StageItem[] = [
-  { num: 1, title: "Need Assessment", url: "/new-request", status: "completed", icon: ClipboardList },
-  { num: 2, title: "Financial Planning", url: "/approvals", status: "completed", icon: Wallet },
+  { num: 1, title: "Need Assessment", url: "/new-request", status: "completed", icon: ClipboardList, comment: "Submit new CapEx request" },
+  { num: 2, title: "Financial Planning", url: "/approvals", status: "completed", icon: Wallet, comment: "Approvals & budget allocation" },
   { num: 3, title: "Risk Management", url: "/value-chain/risk-management", status: "active", icon: ShieldAlert },
   {
     num: 4,
