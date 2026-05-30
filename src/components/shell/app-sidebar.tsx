@@ -201,15 +201,22 @@ export function AppSidebar() {
                     />
                     {!collapsed && (
                       <>
-                        <span
-                          className={cn(
-                            "flex-1 truncate text-sm",
-                            locked ? "text-muted-foreground" : "",
-                            stage.status === "active" && "font-medium",
+                        <div className="flex flex-1 flex-col min-w-0">
+                          <span
+                            className={cn(
+                              "truncate text-sm",
+                              locked ? "text-muted-foreground" : "",
+                              stage.status === "active" && "font-medium",
+                            )}
+                          >
+                            {stage.title}
+                          </span>
+                          {stage.comment && (
+                            <span className="truncate text-[10px] text-muted-foreground leading-tight">
+                              {stage.comment}
+                            </span>
                           )}
-                        >
-                          {stage.title}
-                        </span>
+                        </div>
                         {locked && (
                           <Lock className="h-3 w-3 shrink-0 text-muted-foreground" />
                         )}
