@@ -61,12 +61,13 @@ interface StageItem {
   url: string;
   status: StageStatus;
   icon: React.ComponentType<{ className?: string }>;
+  comment?: string;
   children?: { title: string; url: string }[];
 }
 
 const STAGES: StageItem[] = [
-  { num: 1, title: "Need Assessment", url: "/new-request", status: "completed", icon: ClipboardList },
-  { num: 2, title: "Financial Planning", url: "/approvals", status: "completed", icon: Wallet },
+  { num: 1, title: "Need Assessment", url: "/new-request", status: "completed", icon: ClipboardList, comment: "Submit new CapEx request" },
+  { num: 2, title: "Financial Planning", url: "/approvals", status: "completed", icon: Wallet, comment: "Approvals & budget allocation" },
   { num: 3, title: "Risk Management", url: "/value-chain/risk-management", status: "active", icon: ShieldAlert },
   {
     num: 4,
@@ -200,15 +201,22 @@ export function AppSidebar() {
                     />
                     {!collapsed && (
                       <>
-                        <span
-                          className={cn(
-                            "flex-1 truncate text-sm",
-                            locked ? "text-muted-foreground" : "",
-                            stage.status === "active" && "font-medium",
+                        <div className="flex flex-1 flex-col min-w-0">
+                          <span
+                            className={cn(
+                              "truncate text-sm",
+                              locked ? "text-muted-foreground" : "",
+                              stage.status === "active" && "font-medium",
+                            )}
+                          >
+                            {stage.title}
+                          </span>
+                          {stage.comment && (
+                            <span className="truncate text-[10px] text-muted-foreground leading-tight">
+                              {stage.comment}
+                            </span>
                           )}
-                        >
-                          {stage.title}
-                        </span>
+                        </div>
                         {locked && (
                           <Lock className="h-3 w-3 shrink-0 text-muted-foreground" />
                         )}
@@ -223,7 +231,7 @@ export function AppSidebar() {
                       isActive={active}
                       tooltip={`Stage ${stage.num} — ${stage.title}`}
                       className={cn(
-                        "h-10 rounded-md",
+                        "min-h-10 h-auto py-2 rounded-md",
                         locked && "cursor-not-allowed opacity-60 hover:bg-transparent",
                       )}
                     >
