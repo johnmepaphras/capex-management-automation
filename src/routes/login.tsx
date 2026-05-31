@@ -72,7 +72,7 @@ function LoginPage() {
           <div className="flex flex-wrap gap-2 pt-2 text-[11px] uppercase tracking-wider text-primary-foreground/60">
             <span className="rounded-full border border-primary-foreground/15 px-3 py-1">Governance</span>
             <span className="rounded-full border border-primary-foreground/15 px-3 py-1">ROI · NPV · Payback</span>
-            <span className="rounded-full border border-primary-foreground/15 px-3 py-1">Audit-ready</span>
+            {/* <span className="rounded-full border border-primary-foreground/15 px-3 py-1">Audit-ready</span> */}
           </div>
         </div>
 
