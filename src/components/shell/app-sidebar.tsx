@@ -66,8 +66,8 @@ interface StageItem {
 }
 
 const STAGES: StageItem[] = [
-  { num: 1, title: "Need Assessment", url: "/new-request", status: "completed", icon: ClipboardList },
-  { num: 2, title: "Financial Planning", url: "/approvals", status: "completed", icon: Wallet },
+  // { num: 1, title: "Need Assessment", url: "/new-request", status: "completed", icon: ClipboardList },
+  // { num: 2, title: "Financial Planning", url: "/approvals", status: "completed", icon: Wallet },
   { num: 3, title: "Risk Management", url: "/value-chain/risk-management", status: "active", icon: ShieldAlert },
   {
     num: 4,
