@@ -9,8 +9,8 @@ import {
   Workflow,
   Lock,
   Check,
-  ClipboardList,
-  Wallet,
+  // ClipboardList, // Need Assessment (commented out)
+  // Wallet,        // Financial Planning (commented out)
   ShieldAlert,
   Truck,
   HardHat,
